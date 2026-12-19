@@ -26,7 +26,12 @@ export async function call(action: string, fields: object = {}) {
     : run();
 }
 export const identity = "study-buddy.identity";
-export function changeAccount() {
+export function changeAccount(result?: { revoked?: boolean }) {
+  if (result?.revoked === false) {
+    try {
+      sessionStorage.setItem("study-local-signout", "1");
+    } catch {}
+  }
   try {
     localStorage.setItem(identity, crypto.randomUUID());
   } catch {}

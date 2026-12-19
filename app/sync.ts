@@ -134,7 +134,9 @@ export function reconcileCopy(copy: Copy, remote: Remote): State | null {
   if (remote.revision < copy.revision) return null;
   if (same(mine, remote.data)) return mine;
   if (copy.intent && same(copy.intent, remote.data)) return mine;
-  if (copy.replace) return null;
+  // With a missing acknowledgement and a newer competing write we cannot
+  // distinguish an offline undo from an independent remote edit.
+  if (copy.replace || (copy.intent && !same(copy.intent, mine))) return null;
   if (same(copy.base, mine)) return remote.data;
   return merge(copy.base, mine, remote.data);
 }

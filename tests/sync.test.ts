@@ -64,3 +64,8 @@ test("incompatible answers require choice, disjoint answer records merge, replay
   assert.ok(schema.safeParse(merged).success);
   assert.throws(() => read('{"revision":-1}'));
 });
+test("lost acknowledgement plus offline undo and newer remote change requires choice", () => {
+  const pending = { ...initial(), intent: { ...fresh(), marks: ["T1A01"] } };
+  const remote = { revision: 2, data: { ...pending.intent, done: ["T1B"] } };
+  assert.equal(reconcileCopy(pending, remote), null);
+});

@@ -91,17 +91,31 @@ async function session(pair?: Tokens) {
 }
 async function signOut() {
   const jar = await cookies();
-  try {
-    if (jar.has(prefix + "active")) {
-      const { access } = await session();
+  const access = jar.get(prefix + "access")?.value;
+  const refresh = jar.get(prefix + "refresh")?.value;
+  let revoked = !access && !refresh;
+  if (access) {
+    try {
       await request("/auth/v1/logout?scope=local", {}, access);
+      revoked = true;
+    } catch {
+      /* Try the refresh credential below. */
     }
-  } catch (e) {
-    if (!(e instanceof Failure && e.status === 401)) throw e;
+  }
+  if (!revoked && refresh) {
+    try {
+      const pair = await request("/auth/v1/token?grant_type=refresh_token", {
+        refresh_token: refresh,
+      });
+      await request("/auth/v1/logout?scope=local", {}, pair.access_token);
+      revoked = true;
+    } catch {
+      /* Clear the local marker even when the provider is unavailable. */
+    }
   }
   for (const k of ["access", "refresh", "pkce", "active"])
     jar.set(prefix + k, "", { ...options, maxAge: 0 });
-  return reply();
+  return reply({ revoked });
 }
 export async function callback(req: Request) {
   if (
@@ -197,6 +211,11 @@ export async function account(req: Request) {
           Buffer.byteLength(password) > 72)
       )
         return reply({}, 400);
+      if (
+        ["verify", "reset"].includes(action) &&
+        (typeof code !== "string" || !/^\d{8}$/.test(code))
+      )
+        return reply({}, 400);
       if (digest(address).toString("hex") !== process.env.STUDY_INVITE)
         return reply(
           {},
@@ -213,11 +232,6 @@ export async function account(req: Request) {
         });
         return reply();
       }
-      if (
-        action !== "login" &&
-        (typeof code !== "string" || !/^\d{8}$/.test(code))
-      )
-        return reply({}, 400);
       const pair =
         action === "login"
           ? await request("/auth/v1/token?grant_type=password", {

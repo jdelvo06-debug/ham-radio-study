@@ -624,11 +624,22 @@ function Console({
   };
   if (locked)
     return (
-      <main>
+      <main data-unsaved="true">
         <h1>Account changed in another tab</h1>
-        <p>Your unsaved copy is paused. Export it before reopening.</p>
+        <p>
+          Your unsaved copy is paused. Export it before reopening.{" "}
+          {scope && "First sign back into the same account in another tab."}
+        </p>
+        <p role="status">{warning}</p>
         <button
-          onClick={() => {
+          onClick={async () => {
+            if (scope) {
+              const verified = await call("session").catch(() => null);
+              if (verified?.scope !== scope) {
+                warn("Sign in to the original account to recover this copy.");
+                return;
+              }
+            }
             const link = document.createElement("a");
             link.href = URL.createObjectURL(
               new Blob([JSON.stringify(current.current)], {

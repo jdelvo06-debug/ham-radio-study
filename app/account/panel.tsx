@@ -31,6 +31,14 @@ export default function Account() {
   const [busy, wait] = useState(false);
   const [email, setEmail] = useState("");
   useEffect(() => {
+    try {
+      if (sessionStorage.getItem("study-local-signout")) {
+        sessionStorage.removeItem("study-local-signout");
+        queueMicrotask(() =>
+          say("Signed out here. Server revocation could not be confirmed."),
+        );
+      }
+    } catch {}
     if (location.hash === "#signed-in") {
       history.replaceState(history.state, "", "/account");
       changeAccount();
@@ -54,7 +62,7 @@ export default function Account() {
       if (action === "signup" || action === "recover" || action === "resend") {
         show(action === "recover" ? "reset" : "verify");
         say("Check your email. Enter the eight-digit code within 15 minutes.");
-      } else changeAccount();
+      } else changeAccount(response);
     } catch (error) {
       const status = error instanceof Offline ? error.status : 0;
       say(
