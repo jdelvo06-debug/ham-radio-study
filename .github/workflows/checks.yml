@@ -26,9 +26,10 @@ jobs:
       - run: npx playwright install --with-deps firefox
       - name: Production browser, accessibility and regression checks
         run: |
+          export STUDY_GOOGLE=enabled
           npm start -- --port 3187 &
           curl --retry 10 --retry-connrefused -fsS http://127.0.0.1:3187/ -o /dev/null
-          for suite in smoke routes account visual pool recovery phase9 faults
+          for suite in smoke routes account visual pool recovery phase9 faults reauth
           do
             npm run "$suite"
           done

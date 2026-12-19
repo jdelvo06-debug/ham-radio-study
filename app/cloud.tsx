@@ -20,6 +20,9 @@ export function useCloud(
   stale: () => void,
   ready: boolean,
 ) {
+  // A revoked session needs a new sign-in. Local writes must not hide that
+  // action or restart requests with the same rejected session.
+  const [sessionEnded, endSession] = useState(false);
   const [status, report] = useState("Syncing…");
   const [conflict, choose] = useState<{ raw: string; remote: Remote } | null>(
     null,
@@ -32,7 +35,7 @@ export function useCloud(
     wake((n) => n + 1);
   }, []);
   useEffect(() => {
-    if (!scope || !ready || conflict) return;
+    if (!scope || !ready || conflict || sessionEnded) return;
     let disposed = false;
     async function check() {
       if (disposed || busy.current) return;
@@ -96,7 +99,7 @@ export function useCloud(
         if (disposed) return;
         const code = error instanceof Offline ? error.status : 0;
         if (code === 401) {
-          report("Session ended · sign in again");
+          endSession(true);
           return;
         }
         if (code === 412) {
@@ -122,7 +125,7 @@ export function useCloud(
       window.removeEventListener("online", check);
       window.removeEventListener("offline", check);
     };
-  }, [scope, key, ready, conflict, attempt, apply, stale]);
+  }, [scope, key, ready, conflict, sessionEnded, attempt, apply, stale]);
   function resolve(mine: boolean) {
     if (!conflict) return;
     const { raw, remote } = conflict;
@@ -143,5 +146,5 @@ export function useCloud(
     choose(null);
     retry();
   }
-  return { status, retry, resolve, conflict };
+  return { status, sessionEnded, retry, resolve, conflict };
 }

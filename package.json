@@ -17,7 +17,8 @@
     "predev": "tsx audit/catalog.ts",
     "routes": "node tests/routes.mjs",
     "faults": "node tests/faults.mjs",
-    "account": "node tests/account.mjs"
+    "account": "node tests/account.mjs",
+    "reauth": "node tests/reauth.mjs"
   },
   "dependencies": {
     "@fontsource-variable/manrope": "^5.3.2",

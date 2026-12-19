@@ -22,11 +22,7 @@ export default async function Layout({
   return (
     <html lang="en">
       <body>
-        <Station
-          signed={signed}
-          support={!process.env.VERCEL}
-          google={process.env.STUDY_GOOGLE === "enabled"}
-        >
+        <Station signed={signed} support={!process.env.VERCEL}>
           {children}
         </Station>
       </body>

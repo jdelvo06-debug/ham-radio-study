@@ -49,14 +49,20 @@ const StationContext = createContext<
       now: number;
       timedOut: boolean;
       signed: boolean;
-      google: boolean;
+      sessionEnded: boolean;
+      signInRequest: number;
       sync: string;
       retry: () => void;
     })
   | null
 >(null);
+// Only Account can render without mounting a study store, when the first
+// session check fails. Never load a guest save as the expired account.
+export function useAccountStation() {
+  return useContext(StationContext);
+}
 export function useStation() {
-  const value = useContext(StationContext);
+  const value = useAccountStation();
   if (!value) throw Error("Study station unavailable");
   return value;
 }
@@ -78,16 +84,15 @@ const conflict =
 export default function Station({
   children,
   signed,
-  google,
   support,
 }: {
   children: ReactNode;
   signed: boolean;
-  google: boolean;
   support: boolean;
 }) {
   const [scope, setScope] = useState("");
-  const [problem, fail] = useState("");
+  const path = usePathname();
+  const [problem, fail] = useState<"expired" | "unavailable" | null>(null);
   useEffect(() => {
     const changed = (e: StorageEvent) => {
       if (e.key === identity) {
@@ -113,8 +118,8 @@ export default function Station({
           if (!gone)
             fail(
               e instanceof Offline && e.status === 401
-                ? "Session ended. Return to guest mode to sign in again."
-                : "Could not connect. Your last local save is still on this device.",
+                ? "expired"
+                : "unavailable",
             );
         });
     return () => {
@@ -123,11 +128,24 @@ export default function Station({
       window.removeEventListener("pageshow", restore);
     };
   }, [signed]);
+  if (signed && !scope && problem === "expired" && path === "/account")
+    return <main className="narrow">{children}</main>;
   if (signed && !scope)
     return (
       <main className="narrow">
         <h1>Ham Radio Study Buddy</h1>
-        <p role="status">{problem || "Checking your study account…"}</p>
+        <p role="status">
+          {problem === "expired"
+            ? "Session ended. Sign in with the same account to resume syncing."
+            : problem
+              ? "Could not connect. Your last local save is still on this device."
+              : "Checking your study account…"}
+        </p>
+        {problem === "expired" && (
+          <RouteLink href="/account" className="primary">
+            Sign in again
+          </RouteLink>
+        )}
         {problem && (
           <div className="actions">
             <button onClick={() => location.reload()}>Retry</button>
@@ -135,7 +153,7 @@ export default function Station({
               onClick={() =>
                 call("logout")
                   .then(changeAccount)
-                  .catch(() => fail("Reconnect to sign out."))
+                  .catch(() => fail("unavailable"))
               }
             >
               Return to guest mode
@@ -145,7 +163,7 @@ export default function Station({
       </main>
     );
   return (
-    <Console scope={scope} google={google} support={support}>
+    <Console scope={scope} support={support}>
       {children}
     </Console>
   );
@@ -153,12 +171,10 @@ export default function Station({
 function Console({
   children,
   scope,
-  google,
   support,
 }: {
   children: ReactNode;
   scope: string;
-  google: boolean;
   support: boolean;
 }) {
   const key = scope ? guest + "." + scope : guest;
@@ -239,7 +255,9 @@ function Console({
     },
     [key],
   );
+  const [signInRequest, requestSignIn] = useState(0);
   const {
+    sessionEnded,
     status,
     retry,
     resolve,
@@ -618,7 +636,8 @@ function Console({
     complete,
     summary,
     signed: !!scope,
-    google,
+    sessionEnded,
+    signInRequest,
     sync: status,
     retry,
   };
@@ -655,6 +674,20 @@ function Console({
         </button>
         <button onClick={() => location.reload()}>Reopen</button>
       </main>
+    );
+  function openSignIn() {
+    show(false);
+    requestSignIn((n) => n + 1);
+  }
+  const signInAction =
+    path === "/account" ? (
+      <button className="primary" onClick={openSignIn}>
+        Sign in again
+      </button>
+    ) : (
+      <RouteLink className="primary" onNavigate={openSignIn} href="/account">
+        Sign in again
+      </RouteLink>
     );
   const section =
     { Lesson: "Course", Results: "Exam", Study: "Practice" }[
@@ -735,10 +768,17 @@ function Console({
             Account
           </RouteLink>
         </div>
-        <div className="status" role="status">
-          <span className="dot" />
-          {warning ? "Check storage" : scope ? status : "Local autosave"}
-        </div>
+        {sessionEnded ? (
+          <div className="status reconnect">
+            <span>Session ended</span>
+            {signInAction}
+          </div>
+        ) : (
+          <div className="status" role="status">
+            <span className="dot" />
+            {warning ? "Check storage" : scope ? status : "Local autosave"}
+          </div>
+        )}
       </nav>
       <main tabIndex={-1} id="main">
         {warning && (
@@ -746,12 +786,24 @@ function Console({
             {warning}
           </p>
         )}
-        {scope && status !== "Saved" && status !== "Syncing…" && !collision && (
-          <p className="warning" role="status">
-            {status} <button onClick={retry}>Retry sync</button>{" "}
-            <RouteLink href="/account">Open account</RouteLink>
-          </p>
+        {sessionEnded && (
+          <div className="warning reconnect">
+            <span role="status">
+              Session ended. Sign in with the same account to resume syncing.
+            </span>
+            {signInAction}
+          </div>
         )}
+        {scope &&
+          !sessionEnded &&
+          status !== "Saved" &&
+          status !== "Syncing…" &&
+          !collision && (
+            <p className="warning" role="status">
+              {status} <button onClick={retry}>Retry sync</button>{" "}
+              <RouteLink href="/account">Open account</RouteLink>
+            </p>
+          )}
         {collision && (
           <section className="panel plan" aria-label="Sync conflict">
             <h2>Choose which progress to keep</h2>

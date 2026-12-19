@@ -85,7 +85,7 @@ a:not(.route):hover,
 .link,
 .brand,
 .menu,
-nav a.route,
+nav a.route:not(.primary),
 .mod,
 .rows > :is(button, :where(.route)):not(.primary, .danger) {
   background: none;
@@ -218,7 +218,7 @@ nav {
   padding: 0 17px 24px;
   overflow: auto;
 }
-nav a.route {
+nav a.route:not(.primary) {
   width: 100%;
   justify-content: start;
   padding: 13px 15px;
@@ -1323,4 +1323,26 @@ nav {
 }
 .account .actions {
   margin-block: 1.25rem;
+}
+.reconnect {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+.warning.reconnect {
+  justify-content: space-between;
+}
+.status.reconnect {
+  position: sticky;
+  bottom: 0;
+  background: inherit;
+  padding: 0.75rem 0;
+  color: var(--amber);
+}
+.status.reconnect .primary {
+  width: 100%;
+  justify-content: center;
+  min-height: 44px;
+  font-family: "Manrope Variable", sans-serif;
 }

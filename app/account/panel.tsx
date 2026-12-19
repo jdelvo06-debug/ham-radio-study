@@ -1,6 +1,6 @@
 "use client";
 import { useState, useEffect } from "react";
-import { useStation } from "../station";
+import { useAccountStation } from "../station";
 import { key } from "../storage";
 import { fresh, schema } from "../model";
 import { cloud, local, merge } from "../sync";
@@ -17,9 +17,24 @@ const labels = {
   logout: "Sign out",
 };
 type Action = keyof typeof labels;
-export default function Account() {
-  const { signed, s, ask, save, sync, retry, warning, google } = useStation();
+export default function Account({ google }: { google: boolean }) {
+  const station = useAccountStation();
+  const signed = station?.signed && !station.sessionEnded;
   const [mode, setMode] = useState<Action>("login");
+  const focusRequest = !station
+    ? 1
+    : station.sessionEnded
+      ? station.signInRequest
+      : 0;
+  useEffect(() => {
+    if (!focusRequest) return;
+    // Keep the mounted form and its in-flight request guard on repeated activation.
+    const frame = requestAnimationFrame(() => {
+      setMode("login");
+      document.querySelector<HTMLElement>(".account h2")?.focus();
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [focusRequest]);
   function show(next: Action) {
     setMode(next);
     say("");
@@ -77,6 +92,8 @@ export default function Account() {
     }
   }
   function importGuest() {
+    if (!station || !signed) return;
+    const { s, ask, save } = station;
     try {
       const raw = localStorage.getItem(key);
       if (!raw) return say("No guest progress found on this device.");
@@ -109,11 +126,16 @@ export default function Account() {
   return (
     <div className="narrow">
       <h1>Account</h1>
+      {!station && (
+        <p role="status" className="warning">
+          Session ended. Sign in with the same account to resume syncing.
+        </p>
+      )}
       {signed ? (
         <>
           <section className="panel plan">
             <h2>Study across devices</h2>
-            <p role="status">{warning || sync}</p>
+            <p role="status">{station.warning || station.sync}</p>
             <p>
               Lessons, answers, practice, cards, bookmarks and completed exams
               sync when connected. Unfinished exams and deadlines stay in this
@@ -121,12 +143,10 @@ export default function Account() {
               for your next sign-in.
             </p>
             <div className="actions">
-              <button onClick={retry}>Sync now</button>
+              <button onClick={station.retry}>Sync now</button>
               <RouteLink href="/settings">Backups</RouteLink>
               <button disabled={busy} onClick={() => submit("logout")}>
-                {sync.startsWith("Session ended")
-                  ? "Return to sign in"
-                  : "Sign out"}
+                Sign out
               </button>
             </div>
           </section>
@@ -137,7 +157,7 @@ export default function Account() {
               synced. Export first if you need a separate copy.
             </p>
             <button
-              disabled={!!warning || sync !== "Saved"}
+              disabled={!!station.warning || station.sync !== "Saved"}
               onClick={importGuest}
             >
               Import guest progress
@@ -254,8 +274,22 @@ export default function Account() {
       )}
       <p role="status">{busy ? "Connecting…" : message}</p>
       <div className="actions">
-        <RouteLink href="/">Dashboard</RouteLink>
-        <RouteLink href="/deletion">Request deletion</RouteLink>
+        {!station && (
+          <button disabled={busy} onClick={() => location.reload()}>
+            Retry
+          </button>
+        )}
+        {(!station || station.sessionEnded) && (
+          <button disabled={busy} onClick={() => submit("logout")}>
+            Return to guest mode
+          </button>
+        )}
+        {station && (
+          <>
+            <RouteLink href="/">Dashboard</RouteLink>
+            <RouteLink href="/deletion">Request deletion</RouteLink>
+          </>
+        )}
       </div>
     </div>
   );
