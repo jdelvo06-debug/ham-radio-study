@@ -1,0 +1,34 @@
+name: Website checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      NEXT_TELEMETRY_DISABLED: '1'
+      PLAYWRIGHT_BROWSERS_PATH: '0'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run types
+      - run: npm test
+      - run: npm run build
+      - run: git diff --exit-code -- app/catalog.json
+      - run: npx playwright install --with-deps firefox
+      - name: Production browser, accessibility and regression checks
+        run: |
+          npm start -- --port 3187 &
+          curl --retry 10 --retry-connrefused -fsS http://127.0.0.1:3187/ -o /dev/null
+          for suite in smoke routes account visual pool recovery phase9 faults
+          do
+            npm run "$suite"
+          done

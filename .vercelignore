@@ -1,0 +1,15 @@
+/*
+!/app/
+!/public/
+!/audit/
+audit/*
+!audit/catalog.ts
+!/tsconfig.json
+!/next.config.ts
+!/proxy.ts
+!/package*.json
+!/vercel.json
+.env*
+*.log
+*.bak
+.DS_Store

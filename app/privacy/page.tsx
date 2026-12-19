@@ -1,0 +1,41 @@
+import { RouteLink } from "../route-link";
+export const metadata = { title: "Privacy" };
+export default function Page() {
+  return (
+    <div className="narrow">
+      <h1>Privacy</h1>
+      <section className="panel plan">
+        <h2>Guest or account</h2>
+        <p>
+          Guest progress stays in your browser unless you export it or choose to
+          import it. Clearing browser data can erase work. Account sessions use
+          essential HttpOnly cookies. Signed-in progress is cached on this
+          device even after sign-out. Use a personal device. Clear site data
+          after exporting and syncing if you share it.
+        </p>
+        <h2>What we store</h2>
+        <p>
+          Supabase handles email, verification, optional Google identity and
+          account progress. Lessons, position, practice answers, card schedules,
+          bookmarks and completed exams sync. Unfinished exams stay on the
+          device. Settings exports can include exam answers and deadlines. Keep
+          your files private.
+        </p>
+        <p>
+          We keep daily confirmed signup counts by method and study activity
+          dates. We do not sell data or use advertising trackers. Resend
+          delivers account mail without click or open tracking. Vercel hosts the
+          preview. These providers may retain security logs including IP
+          addresses. External sites have their own policies.
+        </p>
+        <p>
+          We keep account data until deletion. Anonymized daily counts remain.
+          Provider backups and security logs can persist under provider
+          retention policies. Contact support to access, correct or delete data.
+          Use Settings to export a copy.
+        </p>
+      </section>
+      <RouteLink href="/account">Account</RouteLink>
+    </div>
+  );
+}

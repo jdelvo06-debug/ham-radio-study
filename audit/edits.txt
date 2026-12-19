@@ -1,0 +1,96 @@
+T0A03 Black is typically hot in the US cord example, white neutral and green protective ground. Never rely on color alone. Leave mains work to qualified professionals.
+T0A06 Protective grounding and correct cords reduce shock risk. Stored charge can remain lethal after unplugging. Only qualified personnel should isolate the equipment, follow manufacturer discharge procedures and verify absence of hazardous voltage. Never modify listed double-insulated gear to add a ground.
+T0A08 In a single-hot circuit a fuse in the hot conductor interrupts the supply to the load. Other parts may remain live and capacitors may retain charge.
+T0A09 Bonding grounding electrodes reduces dangerous potential differences. It cannot guarantee safety during a strike. Follow applicable codes and professional guidance.
+T0B06 The exam asks for a fall envelope with at least ten feet to spare. This is no universal safe distance. Higher voltages may require much more. Consult the utility and a qualified installer.
+T0B07 Retraction or mechanical safety locks address collapse hazards but cannot guarantee safe access. Manufacturer restrictions still apply. Leave assessment and work to qualified crews with verified equipment, continuous fall protection and a rescue plan.
+T0B08 The pool example bonds each eight-foot rod to the tower and the others to reduce potential differences. Actual installations must follow local code and professional design.
+T0C02 Among these choices 50 MHz falls in the restrictive 30–300 MHz range in §1.1310. Body absorption varies with frequency, size and posture.
+T0C03 With zero power during the off time, half duty gives half the average at unchanged on-power. The same average could therefore correspond to twice the on-time density, subject to applicable averaging and other limits.
+T0C08 Moving an antenna can reduce exposure at one point while increasing it elsewhere. Reassess all accessible locations under actual operating conditions before resuming transmission.
+T0C09 Recheck compliance after changes. Section 97.13(c) points to the exposure rules and evaluation criteria. A change can invalidate prior assumptions about power, direction or distance.
+T0C10 Duty cycle divides transmitting time by total time including pauses. At fixed on-power a lower fraction means lower time-averaged exposure.
+T1A02 The FCC administers US amateur licensing and enforces Part 97. ARRL is a membership association. Federal government spectrum also involves NTIA.
+T1A06 Automatic beacon control on 10 meters is confined to 28.200–28.300 MHz. A beacon helps listeners assess propagation. See §97.203 for other bands and conditions.
+T1A07 The boundary is strict. Under §97.3 a station exactly 50 km above the surface still falls short of the space station definition.
+T1A09 Local or regional amateurs with stations eligible for auxiliary or repeater service recognize the coordinator. They need not already run a repeater.
+T1A10 Under §97.407 the licensed operator needs civil defense certification of enrollment and the eligible station needs certified registration.
+T1B02 A Technician can use an authorized uplink such as a permitted two-meter channel. Check the current ISS schedule, mode and uplink before operating.
+T1B05 There are data segments on 10, 6 and 2 meters. Check the emission table and band plan separately. For example, the bottom 100 kHz of two meters is CW only.
+T1B12 The general ceiling is 1,500 W peak envelope power. Use the minimum necessary and check §97.313 for lower limits by frequency, location and station type.
+T1C03 Section 97.117 permits personal remarks and communications incidental to amateur service purposes where international contact is allowed. Section 97.113 separately restricts business and regular substitute traffic.
+T1C07 The ordinary renewal window opens 90 days before expiration under §1.949. File on time. A timely, proper pending renewal can continue authority under §97.21.
+T1C11 A late renewal within two years preserves a path to renewal but confers no authority to transmit while expired. A timely filed pending renewal is a different case.
+T1D03 Remember the keyed pair but distinguish the rules. Section 97.211(b) permits special obscuring codes for space telecommand. Under §97.215(b) model control signals are not considered obscuring codes.
+T1D04 Music by phone is generally prohibited. Section 97.113(c) covers incidental music in occasional NASA-approved retransmissions of qualifying crewed spacecraft communications on US government frequencies exclusively for amateurs.
+T1D09 Section 97.113(b) narrowly allows immediate human safety or property protection messages to broadcasters when no other means is reasonably available before or at the event.
+T1D10 Broadcasting means aiming transmissions at the general public. Amateur transmissions can be heard publicly even when addressed to other amateurs.
+T1D11 Under §97.215 the model-only identification exception requires a transmitter label with station call sign and licensee name and address. Transmitter power must not exceed 1 watt.
+T1D12 Ordinary on-air tests require identification. Give the assigned call at the end and at least every ten minutes during communication. See §§97.119 and 97.215 for exceptions.
+T1E01 Every transmitting amateur station needs a control operator. Authorized automatic control can operate without that person at a control point.
+T1E02 Check the uplink frequency against your privileges and the Earth station bands in §97.209. The pool cites §97.207 for the space station. Listening to its downlink never expands your authority to transmit.
+T1E04 The designated control operator sets the privilege ceiling under §§97.105 and 97.301. A more capable radio or a higher-class owner cannot expand those privileges.
+T1E06 In ordinary operation a Technician cannot control a transmission in an Extra-only segment, even at a club station. See §§97.403–405 for narrow safety and distress provisions.
+T1F04 English is required for spoken station identification. A conversation can be in another language and §97.119 also provides other identification methods such as International Morse.
+T1F07 International third-party traffic normally needs an arrangement. Section 97.115(a)(2) allows emergency or disaster relief traffic and excepts messages for eligible control operators. For a speaking guest, check eligibility under (b), remain at the control point and supervise continuously. Identify with both calls at the end of the international third-party exchange under (d).
+T1F09 A repeater simultaneously retransmits another amateur station on a different channel. Height often extends the coverage.
+T1F10 The originating control operator is responsible. Section 97.205(g) protects the repeater control operator specifically for inadvertent retransmission.
+T1F11 Four people is the minimum. Section 97.5 also requires a qualified designated trustee, name, organizing document, management and qualifying amateur purpose.
+T2A01 On the US two-meter band ±600 kHz is a common repeater offset. A repeater needs separation to help isolate its receiver. Check the actual local channel listing.
+T2A03 Five MHz is a common US 70 cm repeater separation. Separation helps isolate the receiver from the transmitter. Check the local plan for direction and exceptions.
+T2A06 CQ is an invitation to any station. Listen first, use an appropriate simplex channel and include your own call.
+T2A07 Offset is the difference between repeater input and output frequencies. Your radio transmits on the input and listens on the output.
+T2A08 Think “seek you” as a memory aid. CQ invites any listening station to reply.
+T2B04 Check the offset direction and size, then any required tone or code. Access tones operate a selective gate and provide no privacy.
+T2B07 A talkgroup number helps route digital calls. A radio may monitor several groups depending on settings.
+T2B12 Program the matching DMR color code in your transmitter to access the repeater. It is separate from the time slot and talkgroup. A correct code alone cannot route your call.
+T2B14 Talkgroups logically separate conversations. They still share finite radio capacity, so simultaneous transmissions on the same slot can conflict.
+T2C01 Part 97 still applies in an emergency. Its own §§97.403 and 97.405 provide specific emergency and distress provisions.
+T2C04 RACES is the civil defense service in Part 97. It can serve local, regional or national civil emergencies under §97.407.
+T2C09 Section 97.403 permits essential amateur station communication for immediate human safety or immediate property protection when normal systems are unavailable. Section 97.405 separately covers stations in distress seeking help and those assisting them. Neither is a blanket waiver for drills.
+T2C11 Count words or word equivalents in the text only. Compare the count at the receiving end to help spot omissions.
+T3A03 Horizontal polarization is customary for VHF and UHF weak-signal work. Matching the other station reduces polarization loss on a direct path.
+T3B08 Very high frequency covers 30–300 MHz. Both six meters and two meters fall in this range. At the upper boundary the wavelength is about one meter.
+T3B09 Ultra high frequency runs from 300 to 3,000 MHz. The 70 cm amateur band lies here. The next lower range is VHF.
+T3B10 High frequency runs from 3 to 30 MHz. Ionospheric paths often support long-distance reception in this range.
+T3C01 At typical UHF frequencies the ionosphere usually bends signals too little to return them to Earth. A clear path matters more than adding power.
+T3C07 Six meters often balances strong scattering from short-lived ionized meteor trails with practical antenna sizes. Other VHF bands can work too.
+T3C10 Strong solar activity can raise the maximum usable frequency enough for 10 meters and occasionally even 6 meters to return via the F layer.
+T4A01 At 13.8 V a 4 A supply can provide only 55.2 W, leaving almost nothing for losses beyond 50 W RF output. The 12 A choice provides margin. Use the radio manual’s actual current requirement.
+T4A07 For a compatible analog setup, a level-matched connection can take receiver audio from speaker output to computer line input. Use the manufacturer’s interface requirements. Supported USB digital audio is another option.
+T4A08 A short wide strap generally has less inductive reactance at RF than a long narrow connection. Keep protective grounding and RF bonding requirements distinct.
+T4A11 The pool expects the battery chassis ground point for the negative lead. Follow vehicle and radio instructions for grounding, battery sensors and fusing.
+T5A03 Current measures charge flow. Conventional current travels through a resistor from higher to lower potential. Negatively charged electrons in metal drift the opposite way.
+T5A10 Power is energy transferred per second. For steady DC multiply volts by amperes. In AC circuits phase can also matter.
+T6B06 A stripe commonly marks the cathode of an axial diode. It is at lower potential in forward conduction but its name stays the same under reverse bias.
+T6B09 A diode has an anode and a cathode. In ordinary forward conduction the anode is more positive and conventional current flows toward the cathode.
+T6C03 Look for the base line and two sloping branches. The single emitter arrow distinguishes this bipolar transistor symbol.
+T6C04 In T-1 part 3 has a domed outline and a filament drawn inside. Current heats the filament to make light. Other drawings sometimes use a circle with a cross.
+T6C06 In T-2 part 6 shows a straight plate facing a curved plate across a gap. The capacitor stores energy in the electric field between them.
+T6C10 In T-3 part 3 has loops with a horizontal tap arrow. Selecting a different point on the winding changes effective inductance and tunes the circuit.
+T7A09 The mode setting can change how long the amplifier stays keyed through speech pauses. It configures the amplifier for the incoming signal without converting modes.
+T7B02 Even a clean transmitter can overload a nearby receiver input. A strong fundamental drives it beyond its linear range before later filtering can help.
+T7B06 First verify your station, including a same-channel test at home. That helps narrow the search but cannot prove whose equipment is responsible.
+T7B08 Cooperate to identify the source and check your own station. Under §15.5 Part 15 devices must avoid harmful interference and accept interference from authorized stations.
+T7C02 An analyzer measures impedance and often SWR across frequencies. Resonance means zero net reactance and can occur away from the best impedance match.
+T7C04 At the measurement point 1:1 means no measurable reflection. Even a matched dummy load dissipating energy as heat can achieve this reading.
+T7C05 Mismatch can impose damaging voltage or current on output devices. Protective circuits can reduce output power as reflected power rises.
+T7C06 SWR is the ratio of maximum to minimum voltage along a line in the ideal model. A reading of 4:1 indicates substantial mismatch.
+T7D02 A high-resistance voltmeter in parallel samples the potential difference and draws little current. Even a voltmeter can load very high resistance circuits.
+T7D09 Poor wetting or movement during cooling can produce a rough, unreliable joint. Appearance alone is inconclusive because some good lead-free joints look matte.
+T8A09 Typical amateur VHF FM voice with about 5 kHz peak deviation occupies roughly 10–15 kHz in the pool example. Channel spacing can be wider.
+T8B10 LEO means low Earth orbit. Think roughly 100 minutes per orbit for a typical amateur satellite, with a much shorter visible pass.
+T8B11 Anyone can listen to the public amateur satellite beacon and decode telemetry. Transmitting to the satellite requires appropriate privileges.
+T8C01 Use a directional antenna to estimate a bearing, then repeat from other locations. Intersections narrow the search area, though reflections can distort bearings.
+T8C02 Rotating a directional antenna reveals peaks or nulls. Compare bearings at multiple locations to separate a likely source direction from reflections.
+T8C10 EchoLink validates amateur licensing before network access. Follow its current verification options to associate the correct call with the operator.
+T8D01 Packet, IEEE 802.11 and FT8 encode digital information. The bits still travel by modulating physical waveforms, for example by selecting among different tones.
+T8D12 Compatible wireless gear with mesh firmware can relay digital packets between stations. Check channel privileges, identification and content rules before operating on amateur frequencies.
+T9A07 A metal vehicle body partly shields an inside antenna. Windows let some energy through, but an outside mounting position generally improves coverage.
+T9A08 A free-space quarter wave near 146 MHz is about 20 inches. End effects can shorten a practical whip to around 19 inches. Verify the installed match.
+T9B04 A tuner can present the expected impedance to the transmitter. It cannot remove losses or standing waves already present farther along the feed line.
+T9B08 A mismatch produces reflection. In real coax the resulting currents and fields can increase conductor and dielectric losses. A reflected wave itself is still RF energy. Wet fittings and multiple connectors can add loss too.
+T9B12 SWR describes standing-wave maxima versus minima. Forward and reflected power can be used to derive it. A lossy line can mask a mismatch.
+T3A09 Ionospheric propagation can change polarization along the path. Either vertical or horizontal antennas can work effectively for transmission or reception.
+T5B10 Each halving of power is about −3 dB. From 12 W to 6 W to 3 W is two halvings, so the signed change is about -6 dB.
+T7D05 A digital ohmmeter supplies a small known test current and measures the voltage drop across the component. It calculates resistance with R = V/I. Isolate and safely de-energize the circuit and discharge stored energy before testing.
