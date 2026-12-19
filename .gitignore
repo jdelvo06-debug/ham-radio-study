@@ -11,6 +11,7 @@ audit/*
 !audit/catalog.ts
 !audit/check.py
 !audit/edits.txt
+!audit/official.txt
 !/supabase/
 supabase/*
 !supabase/migrations/

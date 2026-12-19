@@ -4,20 +4,19 @@ from pathlib import Path
 from xml.etree import ElementTree as ET
 root=Path(__file__).resolve().parents[1]
 doc=root/'audit/pool.docx'
-if not doc.exists():
-    from urllib.request import urlopen
-    with urlopen('https://ncvec.org/downloads/2026-2030%20Technician%20Pool%20and%20Syllabus%20Public%20Release%20Feb%2019%202026.docx',timeout=45) as source:
-        data=source.read(1000000)
-    if hashlib.sha256(data).hexdigest()!='c3bb9ebf46730a9812ae854d12a93f07b7a38f521441e51c451e917ccb9e3a54':
-        raise ValueError('Unexpected NCVEC reference. Review new releases before updating.')
-    doc.write_bytes(data)
 def digest(file):
     return hashlib.sha256(file.read_bytes()).hexdigest()
-assert digest(doc)=='c3bb9ebf46730a9812ae854d12a93f07b7a38f521441e51c451e917ccb9e3a54'
-ns='{http://schemas.openxmlformats.org/wordprocessingml/2006/main}'
-tree=ET.fromstring(zipfile.ZipFile(doc).read('word/document.xml'))
-rows=[''.join(t.text or '' for t in p.iter(ns+'t')).strip() for p in tree.iter(ns+'p')]
-rows=list(filter(bool,rows))
+reference=root/'audit/official.txt'
+assert digest(reference)=='79eefb0a696a9838d2fc86c5fae6a8f30054d147a7565d4fb99c0e1f5f463a7d'
+if doc.exists():
+    assert digest(doc)=='c3bb9ebf46730a9812ae854d12a93f07b7a38f521441e51c451e917ccb9e3a54'
+    ns='{http://schemas.openxmlformats.org/wordprocessingml/2006/main}'
+    tree=ET.fromstring(zipfile.ZipFile(doc).read('word/document.xml'))
+    rows=[''.join(t.text or '' for t in p.iter(ns+'t')).strip() for p in tree.iter(ns+'p')]
+    rows=list(filter(bool,rows))
+    assert '\n'.join(rows)+'\n'==reference.read_text()
+else:
+    rows=reference.read_text().rstrip('\n').split('\n')
 official={}
 for i,h in enumerate(rows):
     m=re.match(r'^(T\d[A-Z]\d\d)\s*\(([ABCD])\)(.*)',h)

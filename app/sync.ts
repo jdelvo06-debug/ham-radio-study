@@ -79,7 +79,10 @@ export function merge(base: State, mine: State, theirs: State): State | null {
     );
   const examMap = (state: State) =>
     Object.fromEntries(
-      state.history.map((d) => [d.start + "-" + d.ids.join(","), d]),
+      state.history.map((d) => [
+        d.start + "-" + d.end + "-" + d.ids.join(","),
+        d,
+      ]),
     );
   const history = Object.values(
     record(examMap(base), examMap(mine), examMap(theirs)),

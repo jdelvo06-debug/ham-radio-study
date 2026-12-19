@@ -23,8 +23,9 @@ For development use `npm run dev -- --port 3187`.
 ## Check a release
 
 Run `npm run lint`, `npm run types`, `npm test` and `npm run build`. The audit
-downloads the pinned NCVEC document when missing and verifies the digest
-before parsing. With the production server running, set
+uses a hash-pinned, text-only NCVEC reference. When the February 19 DOCX is
+present at `audit/pool.docx`, it also checks the original digest and every
+paragraph against the release. With the production server running, set
 `PLAYWRIGHT_BROWSERS_PATH=0`, install Playwright Firefox with
 `npx playwright install firefox`, then run the browser scripts in
 [checks](.github/workflows/checks.yml). PREVIEW can override the local URL.

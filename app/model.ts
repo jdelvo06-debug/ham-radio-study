@@ -183,7 +183,10 @@ export function reconcile(state: ValidState, retired = withdrawn): ValidState {
   if (
     draft &&
     state.history.some(
-      (d) => d.start === draft.start && d.ids.join(",") === draft.ids.join(","),
+      (d) =>
+        d.start === draft.start &&
+        d.end === draft.end &&
+        d.ids.join(",") === draft.ids.join(","),
     )
   ) {
     // Restored copies of the same exam may finish on another device.
