@@ -1,6 +1,7 @@
 import { createHash, randomBytes } from "node:crypto";
 import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
+import { publicSite } from "../../site";
 import { schema } from "../../model";
 
 const base = process.env.STUDY_URL;
@@ -73,9 +74,18 @@ async function session(pair?: Tokens) {
   if (!access) throw new Failure(401);
   const member = await request("/rest/v1/rpc/is_member", {}, access);
   if (member !== true) throw new Failure(401);
-  const { sub } = JSON.parse(
+  const { sub, email } = JSON.parse(
     Buffer.from(access.split(".")[1], "base64url").toString(),
   );
+  // PostgREST has authenticated this token and checked live membership.
+  // The preview shares Auth with production, including the OAuth callback.
+  if (
+    !publicSite &&
+    (typeof email !== "string" ||
+      digest(email.trim().toLowerCase()).toString("hex") !==
+        process.env.STUDY_INVITE)
+  )
+    throw new Failure(401);
   const scope = digest(base + ":" + sub).toString("hex");
   // Refresh never reinstates the login marker cleared by sign-out.
   if (signingIn)
@@ -160,7 +170,7 @@ export async function account(req: Request) {
       !(await cookies()).has(prefix + "active")
     )
       return reply({ guest: true });
-    if (!origin || !key || !base || !process.env.STUDY_INVITE)
+    if (!origin || !key || !base || (!publicSite && !process.env.STUDY_INVITE))
       return reply({}, 503);
     if (
       req.headers.get("origin") !== origin ||
@@ -216,7 +226,10 @@ export async function account(req: Request) {
         (typeof code !== "string" || !/^\d{8}$/.test(code))
       )
         return reply({}, 400);
-      if (digest(address).toString("hex") !== process.env.STUDY_INVITE)
+      if (
+        !publicSite &&
+        digest(address).toString("hex") !== process.env.STUDY_INVITE
+      )
         return reply(
           {},
           ["signup", "resend", "recover"].includes(action) ? 200 : 403,

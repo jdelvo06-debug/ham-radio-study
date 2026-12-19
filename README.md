@@ -2,8 +2,7 @@
 
 An independent study site for the US Technician amateur radio exam. Work
 through 35 lessons, experiment in four radio labs, review the released pool
-and take practice exams. This is a private preview. There is no public
-website launch. See [source credits](NOTICES.md) and [copyright](LICENSE).
+and take practice exams. Visit [Ham Radio Study Buddy](https://hamradiostudy.org). See [source credits](NOTICES.md) and [copyright](LICENSE).
 
 ## Run locally
 
@@ -32,7 +31,7 @@ paragraph against the release. With the production server running, set
 The account suite uses isolated browser contexts and a simulated API.
 It never uses live credentials. Run live access and delivery checks separately.
 
-## Optional private accounts
+## Optional accounts
 
 Use only a dedicated new Supabase project. Keep signups disabled until the
 migration, private invitations and before-user-created hook are in place.
@@ -45,7 +44,16 @@ Server configuration uses STUDY_URL, STUDY_KEY (publishable), STUDY_ORIGIN
 trimmed address digest). Only set STUDY_GOOGLE to enabled after configuring
 a separate Google client. Keep all values out of source and CI. Hosted
 deployments require platform-level access protection before uploading
-anything. Automatic Git deployments are disabled.
+anything to preview. Automatic Git deployments are disabled.
+
+Production requires the production environment and exact canonical HTTPS
+origin. Apply the public registration migration only after validating the
+protected preview. It permits new email identities while retaining email
+verification, session checks and owner-only access. Keep the invitation
+digest scoped to the protected preview. Do not copy it to production.
+Google remains opt-in per environment. Use separate host-only cookies and
+exact callback paths. The same account can sync across origins, but guest
+saves and unfinished exams remain with their original browser and origin.
 
 Signed-in changes queue in a separate browser save. Revision checks and
 three-way merges protect offline changes. Incompatible edits require a choice.

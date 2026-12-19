@@ -13,10 +13,10 @@ export default function Page() {
           qualified help for electrical and antenna safety.
         </p>
         <p>
-          Use only your own invitation and account. Do not abuse the service or
-          share passwords or codes. The private preview may change or stop.
-          Export regular backups. Guest study is free. The preview is intended
-          for adults.
+          Use only your own account. Do not abuse the service or share passwords
+          or codes. The service may change or stop. Export regular backups.
+          Study is free, with or without an account. This site is intended for
+          adults.
         </p>
         <p>
           NCVEC pool questions and figures are public domain. Original lessons,

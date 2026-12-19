@@ -2,9 +2,12 @@ import { cookies } from "next/headers";
 import "@fontsource-variable/manrope";
 import "@fontsource/ibm-plex-mono/latin-500.css";
 import "./style.css";
+import { site } from "./site";
 import Station from "./station";
 export const dynamic = "force-dynamic";
 export const metadata = {
+  metadataBase: new URL(site),
+  alternates: { canonical: "./" },
   title: {
     default: "Ham Radio Study Buddy",
     template: "%s · Ham Radio Study Buddy",

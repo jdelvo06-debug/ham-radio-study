@@ -1,10 +1,11 @@
+import { publicSite } from "./app/site";
 import crypto from "node:crypto";
 import { course } from "./app/outline";
 import { NextRequest, NextResponse } from "next/server";
 export function proxy(request: NextRequest) {
   if (
     process.env.VERCEL &&
-    (process.env.VERCEL_ENV !== "preview" ||
+    ((!publicSite && process.env.VERCEL_ENV !== "preview") ||
       !process.env.STUDY_ORIGIN ||
       request.headers.get("host") !== new URL(process.env.STUDY_ORIGIN).host)
   ) {
@@ -43,6 +44,14 @@ export function proxy(request: NextRequest) {
       })
     : NextResponse.next({ request: { headers } });
   response.headers.set("Content-Security-Policy", policy);
+  if (
+    !publicSite ||
+    missing ||
+    /^\/(api|auth|account|settings|exam\/results|practice\/session)(\/|$)/.test(
+      pathname,
+    )
+  )
+    response.headers.set("X-Robots-Tag", "noindex");
   response.headers.set("Cache-Control", "private, no-store");
   // Explicit opt-in for a future TLS host. Never infer authorization from a forwarded header.
   if (

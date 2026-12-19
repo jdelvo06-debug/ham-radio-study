@@ -17,7 +17,13 @@ const labels = {
   logout: "Sign out",
 };
 type Action = keyof typeof labels;
-export default function Account({ google }: { google: boolean }) {
+export default function Account({
+  google,
+  preview,
+}: {
+  google: boolean;
+  preview: boolean;
+}) {
   const station = useAccountStation();
   const signed = station?.signed && !station.sessionEnded;
   const [mode, setMode] = useState<Action>("login");
@@ -85,7 +91,7 @@ export default function Account({ google }: { google: boolean }) {
           ? "Too many attempts. Please wait and try again."
           : status === 503 || !status
             ? "Account service unavailable. Retry when connected."
-            : "Unable to continue. Check your invitation, email, password or code.",
+            : "Unable to continue. Check your email, password or code.",
       );
     } finally {
       wait(false);
@@ -168,8 +174,9 @@ export default function Account({ google }: { google: boolean }) {
         <section className="panel plan account">
           <h2 tabIndex={-1}>{labels[mode]}</h2>
           <p>
-            Private preview · invited learners only. Guest study stays free and
-            needs no account. Sign in on a personal device to sync your work.
+            {preview && "Private preview · invited learners only. "}Guest study
+            stays free and needs no account. Sign in on a personal device to
+            sync your work.
           </p>
           <form
             method="post"
