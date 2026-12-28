@@ -9,6 +9,7 @@
     "lint": "eslint app tests proxy.ts next.config.ts audit/catalog.ts",
     "test": "python3 audit/check.py && tsx --test tests/*.test.ts",
     "smoke": "node tests/smoke.mjs",
+    "support": "node tests/support.mjs",
     "recovery": "PLAYWRIGHT_BROWSERS_PATH=0 node tests/recovery.mjs",
     "pool": "node tests/pool.mjs",
     "phase9": "node tests/phase9.mjs",

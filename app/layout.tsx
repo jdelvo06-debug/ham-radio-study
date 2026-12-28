@@ -2,7 +2,7 @@ import { cookies } from "next/headers";
 import "@fontsource-variable/manrope";
 import "@fontsource/ibm-plex-mono/latin-500.css";
 import "./style.css";
-import { site } from "./site";
+import { publicSite, site } from "./site";
 import Station from "./station";
 export const dynamic = "force-dynamic";
 export const metadata = {
@@ -25,7 +25,7 @@ export default async function Layout({
   return (
     <html lang="en">
       <body>
-        <Station signed={signed} support={!process.env.VERCEL}>
+        <Station signed={signed} support={!process.env.VERCEL || publicSite}>
           {children}
         </Station>
       </body>

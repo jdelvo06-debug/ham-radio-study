@@ -29,7 +29,7 @@ jobs:
           export STUDY_GOOGLE=enabled
           npm start -- --port 3187 &
           curl --retry 10 --retry-connrefused -fsS http://127.0.0.1:3187/ -o /dev/null
-          for suite in smoke routes account visual pool recovery phase9 faults reauth
+          for suite in smoke routes account support visual pool recovery phase9 faults reauth
           do
             npm run "$suite"
           done

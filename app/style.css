@@ -893,8 +893,43 @@ footer {
   border-top: 1px solid var(--line);
   margin: 44px auto 20px;
 }
+footer .support {
+  border-block: 1px solid var(--line);
+  padding: 1.1rem 0;
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+}
+.support h2 {
+  font-size: 1.06rem;
+}
+.support p {
+  font-size: 0.93rem;
+  margin: 0.4rem 0 0;
+}
+footer .support .actions {
+  gap: 0.45rem 1rem;
+  margin: 0;
+}
+footer .support .actions a {
+  font-size: 0.95rem;
+  border: 1px solid var(--line);
+  padding: 0.6rem 0.85rem;
+  border-radius: 0.6rem;
+  justify-content: space-between;
+}
+@media (max-width: 600px) {
+  footer .support .actions,
+  footer .support a {
+    width: 100%;
+  }
+}
 footer .actions {
-  gap: 1.5rem;
+  gap: 0.4rem 1.5rem;
+  margin-top: 0;
   margin-bottom: 14px;
 }
 @media (max-width: 1230px) {

@@ -917,7 +917,18 @@ function Console({
             </RouteLink>
           ))}
         </div>
-        <External items={support ? links : links.slice(0, 1)} />
+        <External items={links.slice(0, 1)} />
+        {support && (
+          <section className="support" aria-labelledby="support-title">
+            <div>
+              <h2 id="support-title">Optional support</h2>
+              <p>
+                All lessons, labs and exams are free. Tips help cover hosting.
+              </p>
+            </div>
+            <External items={links.slice(1)} />
+          </section>
+        )}
         <small>
           Free independent study guide · Guest progress stays in this browser ·
           External links open in new tabs
