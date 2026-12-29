@@ -1,4 +1,5 @@
 import postgres from "postgres";
+import { poolerCA } from "./ca";
 import type { counterConfig } from "../../count-config";
 
 let db: ReturnType<typeof postgres> | undefined;
@@ -14,7 +15,7 @@ function increment(
     ...config,
     port: 6543,
     database: "postgres",
-    ssl: { rejectUnauthorized: true },
+    ssl: { ca: poolerCA, rejectUnauthorized: true },
     prepare: false,
     max: 1,
     idle_timeout: 10,
