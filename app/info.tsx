@@ -4,6 +4,7 @@ import { Download } from "lucide-react";
 import { useState, useRef, useLayoutEffect } from "react";
 import { Actions, schema, fresh, day, expired } from "./model";
 
+import { RouteLink } from "./route-link";
 import { External } from "./external";
 export function Resources() {
   return (
@@ -83,10 +84,11 @@ function Privacy() {
     <section className="panel plan">
       <h2>Privacy & accessibility</h2>
       <p>
-        Guest data stays in this browser unless you export or import it.
-        Signed-in progress syncs except for unfinished exams. Clearing site
+        Guest study progress stays in this browser unless you export or import
+        it. Signed-in progress syncs except for unfinished exams. Clearing site
         data, changing address or using private browsing can remove or separate
-        progress. No account, analytics or purchases are required. External
+        progress. Optional public page counts include guests when enabled. See{" "}
+        <RouteLink href="/privacy">Privacy and opt-out</RouteLink>. External
         sites open in new tabs and have their own policies.
       </p>
       <p>

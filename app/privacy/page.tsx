@@ -1,5 +1,11 @@
+import { counterConfig } from "../count-config";
+import { CountChoice } from "../count-choice";
 import { RouteLink } from "../route-link";
-export const metadata = { title: "Privacy" };
+export const metadata = {
+  description:
+    "Compare local guest saves with account sync. Learn what Ham Radio Study Buddy stores and how to control your study data.",
+  title: "Privacy",
+};
 export default function Page() {
   return (
     <div className="narrow">
@@ -13,6 +19,28 @@ export default function Page() {
           device even after sign-out. Use a personal device. Clear site data
           after exporting and syncing if you share it.
         </p>
+        <h2>Public page counts</h2>
+        <p>
+          When enabled, we count views of selected public pages for guests and
+          signed-in learners together. A new page load from outside the site or
+          a direct visit can count as an arrival. We keep daily totals
+          indefinitely in Supabase without a visitor ID, tracking cookie, page
+          address, search text, referrer or study data. We cannot count distinct
+          people. Account, settings, exam and active practice sessions are
+          excluded. We skip counts when your browser signals Do Not Track or
+          Global Privacy Control. Hosting providers still process normal network
+          requests.
+        </p>
+        <p>
+          {counterConfig()
+            ? "Public counts are enabled here."
+            : "Public counts are off on this site."}{" "}
+          When enabled, counts are allowed by default. You can opt out without
+          affecting study or sync. We store only the opt-out preference in this
+          browser. Clearing site data resets that choice. Opting out stops
+          future counts here and cannot remove a view from past totals.
+        </p>
+        <CountChoice />
         <h2>What we store</h2>
         <p>
           Supabase handles email, verification, optional Google identity and

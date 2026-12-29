@@ -1,5 +1,9 @@
 import { RouteLink } from "../route-link";
-export const metadata = { title: "Contact" };
+export const metadata = {
+  description:
+    "Contact Ham Radio Study Buddy for help with the course, accessibility or an account.",
+  title: "Contact",
+};
 export default function Page() {
   return (
     <div className="narrow">

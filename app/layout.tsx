@@ -3,6 +3,8 @@ import "@fontsource-variable/manrope";
 import "@fontsource/ibm-plex-mono/latin-500.css";
 import "./style.css";
 import { publicSite, site } from "./site";
+import { counterConfig } from "./count-config";
+import { PublicCounts } from "./public-counts";
 import Station from "./station";
 export const dynamic = "force-dynamic";
 export const metadata = {
@@ -13,7 +15,7 @@ export const metadata = {
     template: "%s · Ham Radio Study Buddy",
   },
   description:
-    "A free, independent US Technician course with interactive radio labs.",
+    "Study for the 2026–2030 US Technician ham radio exam with 35 free lessons, four interactive radio labs and 409 practice questions. Start without an account.",
 };
 export default async function Layout({
   children,
@@ -26,6 +28,7 @@ export default async function Layout({
     <html lang="en">
       <body>
         <Station signed={signed} support={!process.env.VERCEL || publicSite}>
+          {counterConfig() && <PublicCounts />}
           {children}
         </Station>
       </body>

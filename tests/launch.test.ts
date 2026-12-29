@@ -59,7 +59,7 @@ test("production registration reaches only the configured provider and respects 
     35,
   );
   assert.ok(
-    !urls.some((url: string) => /account|results|settings|session/.test(url)),
+    !urls.some((url: string) => /account|results|settings|session|flashcards/.test(url)),
   );
   assert.equal(
     load("../app/robots.ts").default().sitemap,

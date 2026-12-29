@@ -31,6 +31,7 @@ export function proxy(request: NextRequest) {
   ].join("; ");
   const headers = new Headers(request.headers);
   headers.set("Content-Security-Policy", policy);
+  headers.set("x-nonce", nonce);
   // Reject unknown groups before the dynamic route starts to stream. A
   // notFound() during metadata rendering can otherwise return script-only HTML.
   const pathname = request.nextUrl.pathname;
@@ -47,7 +48,7 @@ export function proxy(request: NextRequest) {
   if (
     !publicSite ||
     missing ||
-    /^\/(api|auth|account|settings|exam\/results|practice\/session)(\/|$)/.test(
+    /^\/(api|auth|account|settings|exam\/results|practice\/(session|flashcards))(\/|$)/.test(
       pathname,
     )
   )

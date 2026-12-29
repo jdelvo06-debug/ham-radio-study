@@ -1,5 +1,9 @@
 import { RouteLink } from "../route-link";
-export const metadata = { title: "Terms of use" };
+export const metadata = {
+  description:
+    "Read the terms for using Ham Radio Study Buddy, including independent practice, account use and course materials.",
+  title: "Terms of use",
+};
 export default function Page() {
   return (
     <div className="narrow">

@@ -59,8 +59,8 @@ export function Dashboard() {
                 : "Course complete."}
           </h1>
           <p>
-            Build the skills for your first amateur radio license with guided
-            lessons, hands-on labs and unlimited practice.
+            Study for your first amateur radio license with 35 free lessons,
+            four radio labs and unlimited practice exams. No account required.
           </p>
           <div className="actions">
             <RouteLink className="primary" href={"/course/" + next.id}>

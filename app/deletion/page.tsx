@@ -1,5 +1,9 @@
 import { RouteLink } from "../route-link";
-export const metadata = { title: "Request account deletion" };
+export const metadata = {
+  description:
+    "Learn how to request deletion of your Ham Radio Study Buddy account and saved progress.",
+  title: "Request account deletion",
+};
 export default function Page() {
   return (
     <div className="narrow">

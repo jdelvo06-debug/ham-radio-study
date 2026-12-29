@@ -68,6 +68,17 @@ for (const path of [...urls, ...missing, "/"]) {
   const html = await response.text();
   for (const [script] of html.matchAll(/<script\b[^>]*>/g))
     assert.ok(script.includes('nonce="' + nonce + '"'), script);
+  const type =
+    path === "/" ? "WebSite" :
+    path === "/course" ? "Course" :
+    path.startsWith("/course/") && !missing.includes(path) ? "LearningResource" : null;
+  const data = [...html.matchAll(/<script[^>]+type="application\/ld\+json"[^>]*>(.*?)<\/script>/g)];
+  assert.equal(data.length, type ? 1 : 0, path);
+  if (type) {
+    const document = JSON.parse(data[0][1]);
+    assert.equal(document["@type"], type);
+    assert.equal(document.url, "https://hamradiostudy.org" + path);
+  }
   const visible = html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, "");
   assert.match(visible, /<html lang="en"/);
   assert.match(visible, /<main\b/);
