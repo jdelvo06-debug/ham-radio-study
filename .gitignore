@@ -4,6 +4,8 @@
 !/.github/
 !/app/
 !/public/
+public/study-pack/
+public/study-sw.js
 !/tests/
 !/audit/
 audit/*
@@ -30,3 +32,11 @@ supabase/*
 *.bak
 .DS_Store
 .vercel
+
+!audit/package.ts
+!audit/cold.tsx
+!audit/navigation.tsx
+!audit/image.tsx
+!audit/worker.js
+!audit/monitor.py
+!audit/technician-baseline.json

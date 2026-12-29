@@ -15,6 +15,10 @@ export const tools = [
   "Ohm’s law",
   "Wavelength",
   "Circuit explorer",
+  "Repeater setup",
+  "Antenna aim",
+  "SWR meter",
+  "Multipath fading",
 ];
 const rows = `T1A|The amateur service|0|An amateur station lets you experiment with radio and communicate with other operators for personal interest. The FCC administers US amateur rules in Part 97. Developing technical skill and providing a pool of trained communicators are two reasons the service exists. You can start by listening.|Passing Element 2 starts a licensing process. For your own first station, wait for your operator and station grant to appear in the FCC database. The email link lets you download it. A local frequency coordinator recommends compatible repeater channels, while the FCC sets legal limits. Never interfere deliberately.|Pass exam / Verify grant / Use your call|You pass Saturday. On Sunday your inbox is quiet and the database still shows no grant. Listen to the local net and write down the call signs. Wait to transmit independently until the grant appears. Check both your spelling and the license class.
 T1B|Find your frequency privileges|2|A band is a range of frequencies. Each authorized segment can have different emissions, power limits and geographic conditions. CW means keyed carrier, phone means voice and data carries digital information. Check §§97.301, .303, .305, .307 and .313 together.|Under §97.301(e), US Technician HF in all three ITU regions includes CW at 3.525–3.600, 7.025–7.125 and 21.025–21.200 MHz. On 10 meters use CW or permitted data and RTTY at 28.000–28.300 and CW or single-sideband phone at 28.300–28.500 MHz. HF ceiling is 200 W peak envelope power. Always use minimum necessary power.|28.000 MHz / CW + data / 28.300 / CW + SSB / 28.500|A 28.499 MHz dial setting with upper sideband extending 3 kHz reaches 28.502. That is inside 10 m but beyond the 28.500 MHz Technician privilege edge. Move inward and allow for drift. At VHF, 144.050 MHz is inside two meters but in its CW-only bottom 100 kHz.

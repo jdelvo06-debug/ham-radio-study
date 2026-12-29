@@ -26,6 +26,8 @@ test("synthetic withdrawal keeps both web v1 formats and history while removing 
     practiceIds,
     score,
   } = await import("../app/model");
+  const { dailyPlan } = await import("../app/plan");
+  assert.ok(!dailyPlan(fresh(), 0).set.includes(id));
   assert.equal(questions.length, 408);
   assert.equal(bank[id].question, row.question);
   assert.equal(available(id), false);
@@ -39,6 +41,7 @@ test("synthetic withdrawal keeps both web v1 formats and history while removing 
   draft.answers[id] = row.correctAnswer;
   draft.start = 1;
   draft.end = 60001;
+  assert.equal(dailyPlan({ ...fresh(), history: [draft] }, 0).last.length, 0);
   const quiz = {
     ids: [id, "T1A02"],
     pos: 0,

@@ -1,5 +1,7 @@
 "use client";
 import { useStation } from "./station";
+import { DownloadPanel } from "./offline";
+import { Appearance } from "./theme";
 import { Download } from "lucide-react";
 import { useState, useRef, useLayoutEffect } from "react";
 import { Actions, schema, fresh, day, expired } from "./model";
@@ -149,6 +151,10 @@ export function Settings() {
   return (
     <div className="narrow">
       <h1>Settings</h1>
+      <DownloadPanel />
+      <section className="panel plan">
+        <Appearance />
+      </section>
       <section className="panel plan">
         <label>
           <input

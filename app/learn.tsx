@@ -15,34 +15,27 @@ import {
   Activity,
 } from "lucide-react";
 import { modules, course, tools } from "./outline";
-import { questions, seenIds, score, passed, groups, streak } from "./model";
+import { dailyPlan } from "./plan";
+import { questions, score, passed, groups, streak, day } from "./model";
 import { Receiver } from "./labs";
-import { start, misses, due } from "./session";
+import { start } from "./session";
 export function Dashboard() {
   const a = useStation();
   const { s, go } = a;
   const resume = a.timedOut ? "View expired exam" : "Resume exam";
-  const next =
-    course.find((g) => g.id === s.lesson && !s.done.includes(g.id)) ??
-    course.find((g) => !s.done.includes(g.id)) ??
-    course[0];
-  const last = s.history.slice(0, 3),
-    bad = misses(s),
-    cards = due(s, a.now);
-  const seen = seenIds(s),
-    wins = seen.length - bad.length;
-  const weakest = course
-    .map((g) => ({
-      ...g,
-      count: bad.filter((id) => id.startsWith(g.id)).length,
-    }))
-    .sort((x, y) => y.count - x.count)[0];
-  const readiness =
-    last.length < 3
-      ? "Building a baseline"
-      : last.every(passed)
-        ? "Three passes in a row"
-        : "More practice recommended";
+  const {
+    next,
+    weak,
+    set,
+    bad,
+    seen,
+    passes,
+    last,
+    covered,
+    readiness,
+    cards,
+    wins,
+  } = dailyPlan(s, a.now);
   const available = s.done.length < 35;
   return (
     <>
@@ -60,7 +53,7 @@ export function Dashboard() {
           </h1>
           <p>
             Study for your first amateur radio license with 35 free lessons,
-            four radio labs and unlimited practice exams. No account required.
+            eight radio labs and unlimited practice exams. No account required.
           </p>
           <div className="actions">
             <RouteLink className="primary" href={"/course/" + next.id}>
@@ -151,8 +144,37 @@ export function Dashboard() {
           </div>
         </section>
         <aside>
-          <h2>Your study plan</h2>
+          <h2>Today’s study plan</h2>
           <section className="panel plan rows">
+            {a.now > 0 && (
+              <code>
+                {s.dates.includes(day()) ? "STUDIED TODAY" : "TODAY"} ·{" "}
+                {new Date(a.now).toLocaleDateString(undefined, {
+                  weekday: "short",
+                  month: "short",
+                  day: "numeric",
+                })}
+              </code>
+            )}
+            <p>
+              {s.draft
+                ? "Finish your open exam first."
+                : s.quiz
+                  ? "Resume your set before starting another."
+                  : bad.length
+                    ? "Start with " +
+                      weak[0].id +
+                      " · " +
+                      weak[0].title +
+                      ". That group has the most missed questions."
+                    : !seen.length
+                      ? "Read one lesson and try five questions."
+                      : cards.length
+                        ? "Refresh due cards before new material."
+                        : available
+                          ? "Continue the course and sample unseen questions."
+                          : "Check your progress with a practice exam."}
+            </p>
             {s.draft && (
               <RouteLink href="/exam">
                 {resume}
@@ -174,6 +196,16 @@ export function Dashboard() {
               </span>
               <ChevronRight />
             </RouteLink>
+            {!s.draft && !s.quiz && set.length > 0 && (
+              <button onClick={() => start(a, set)}>
+                Daily practice · {set.length} <ChevronRight />
+              </button>
+            )}
+            {!s.draft && !s.quiz && (!available || !set.length) && (
+              <RouteLink href="/exam">
+                Take a full practice exam <ChevronRight />
+              </RouteLink>
+            )}
             {bad.length > 0 && (
               <button onClick={() => start(a, bad, "Misses")}>
                 Retry {bad.length} {bad.length === 1 ? "miss" : "misses"}
@@ -198,19 +230,47 @@ export function Dashboard() {
             </h3>
             <strong>{readiness}</strong>
             <p>
-              Pass three consecutive practice exams at 26/35 or higher. Average
-              uses up to three latest attempts.
+              {last.length
+                ? last.map((d) => score(d) + "/35").join(" · ") +
+                  " (latest first). " +
+                  passes +
+                  " of " +
+                  last.length +
+                  " passed. "
+                : ""}
+              Aim for three consecutive scores of at least 26/35. Only the
+              latest three exams with active questions count here. Practice
+              cannot guarantee a pass.
             </p>
             <p>
-              {wins} of {seen.length} seen were correct or recalled on the last
-              try.
+              {seen.length
+                ? covered +
+                  " of 35 groups attempted · " +
+                  wins +
+                  " of " +
+                  seen.length +
+                  " questions correct or recalled on the last try."
+                : "Try a short set to see topic coverage here."}{" "}
+              Lesson completion and flashcards don’t count as exam passes.
             </p>
-            {bad.length > 0 && (
-              <RouteLink href={"/course/" + weakest.id}>
-                Focus on {weakest.id} · {weakest.count} missed
+            {weak.slice(0, 3).map((g) => (
+              <RouteLink key={g.id} href={"/course/" + g.id}>
+                Focus on {g.id} · {g.count} missed <ChevronRight />
               </RouteLink>
-            )}
+            ))}
+            <details>
+              <summary>How the plan works</summary>
+              <p>
+                Daily practice picks up to five active questions, starting with
+                the group with the most questions missed on their latest try,
+                then other misses, due reviews and unseen questions. Missed
+                cards appear in Retry. The plan refreshes as you study.
+              </p>
+            </details>
           </section>
+          <RouteLink className="link" href="/settings">
+            Download for offline study
+          </RouteLink>
           <section className="panel plan rows">
             <h3>
               <History /> Exam history

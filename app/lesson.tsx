@@ -80,6 +80,21 @@ export function Lesson({
         <RouteLink href={labs[g.tool]}>
           <Radio /> Try {tools[g.tool]}
         </RouteLink>
+        {(
+          [
+            [4, "T2A T2B T4B T1F"],
+            [5, "T9A T3B T8C"],
+            [6, "T9B T7C T4A T5C"],
+            [7, "T3A T3C T8D"],
+          ] as const
+        ).map(
+          ([index, ids]) =>
+            ids.split(" ").includes(g.id) && (
+              <RouteLink key={index} href={labs[index]}>
+                <Radio /> Open {tools[index]}
+              </RouteLink>
+            ),
+        )}
       </section>
       <h2>Details to remember</h2>
       <div className="notes">

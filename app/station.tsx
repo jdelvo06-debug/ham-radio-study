@@ -34,6 +34,7 @@ import {
   useLayoutEffect,
   type ReactNode,
 } from "react";
+import { useDownload, DownloadContext, LocalRoute } from "./offline";
 import { usePathname, useRouter } from "next/navigation";
 import { External, links } from "./external";
 import { destination, paths, project, labs } from "./paths";
@@ -188,6 +189,12 @@ function Console({
 
   const path = usePathname();
   const router = useRouter();
+  const { route, cold, local, Page, context, startupFailed, retryPages } =
+    useDownload();
+  const navigate = useRef(route);
+  useLayoutEffect(() => {
+    navigate.current = route;
+  }, [route]);
   const previousPath = useRef(path);
   const positions = useRef(new Map<string, number>());
   const returning = useRef(false);
@@ -317,7 +324,8 @@ function Console({
         window.scrollTo(0, 0);
         document.querySelector<HTMLElement>("main h1")?.focus();
       });
-    else router.replace(paths.Results, { scroll: false });
+    else if (!navigate.current(paths.Results, true))
+      router.replace(paths.Results, { scroll: false });
   }, [router]);
   const clock = useCallback(() => {
     const state = current.current;
@@ -615,8 +623,9 @@ function Console({
     save({ ...delta, page, offset: 0 });
     const next = current.current!;
     const target = destination(next.page, next);
-    if (target !== path) router.push(target, { scroll: false });
-    else {
+    if (target !== path) {
+      if (!route(target)) router.push(target, { scroll: false });
+    } else {
       window.scrollTo(0, 0);
       document
         .querySelector<HTMLElement>("main")
@@ -694,246 +703,315 @@ function Console({
       s.page as "Lesson" | "Results" | "Study"
     ] || s.page;
   return (
-    <div
-      data-ready={!!snapshot}
-      data-unsaved={!!warning}
-      className={s.large ? "large" : ""}
-    >
-      <a className="skip" href="#main">
-        Skip to content
-      </a>
-      <header>
-        <RouteLink className="brand" href="/" onNavigate={() => show(false)}>
-          <RadioTower />
-          <span>
-            Ham Radio <b>Study Buddy</b>
-          </span>
-        </RouteLink>
-        <button
-          className="menu"
-          aria-expanded={menu}
-          onClick={() => show(!menu)}
+    <LocalRoute.Provider value={route}>
+      <DownloadContext.Provider value={context}>
+        <div
+          data-ready={!!snapshot}
+          data-unsaved={!!warning}
+          className={s.large ? "large" : ""}
         >
-          {menu ? <X /> : <Menu />} Menu
-        </button>
-      </header>
-      <nav
-        onKeyDown={(e) => {
-          if (e.key === "Escape") {
-            show(false);
-            document.querySelector<HTMLButtonElement>(".menu")?.focus();
-          }
-        }}
-        className={menu ? "open" : ""}
-        aria-label="Main navigation"
-      >
-        {navigation.map(([label, Icon], i) => (
-          <div key={label}>
-            {(i === 0 || i === 4) && <small>{i ? "TOOLKIT" : "STUDY"}</small>}
+          <a className="skip" href="#main">
+            Skip to content
+          </a>
+          <header>
             <RouteLink
-              aria-current={
-                section === label && (label !== "Dashboard" || path === "/")
-                  ? "page"
-                  : undefined
-              }
-              href={paths[label]}
+              className="brand"
+              href="/"
               onNavigate={() => show(false)}
             >
-              <Icon />
-              {label === "Practice" ? (
-                <span>
-                  Practice <small className="cardsLabel">Flashcards</small>
-                </span>
-              ) : (
-                label
-              )}
-              {label === "Exam" && s.draft && (
-                <>
-                  <span className="dot" aria-hidden="true" />
-                  <span className="sr-only">
-                    {timedOut ? " (expired)" : " (in progress)"}
-                  </span>
-                </>
-              )}
+              <RadioTower />
+              <span>
+                Ham Radio <b>Study Buddy</b>
+              </span>
             </RouteLink>
-          </div>
-        ))}
-        <div>
-          <RouteLink
-            href="/account"
-            onNavigate={() => show(false)}
-            aria-current={path === "/account" ? "page" : undefined}
-          >
-            <UserRound />
-            Account
-          </RouteLink>
-        </div>
-        {sessionEnded ? (
-          <div className="status reconnect">
-            <span>Session ended</span>
-            {signInAction}
-          </div>
-        ) : (
-          <div className="status" role="status">
-            <span className="dot" />
-            {warning ? "Check storage" : scope ? status : "Local autosave"}
-          </div>
-        )}
-      </nav>
-      <main tabIndex={-1} id="main">
-        {warning && (
-          <p role="alert" className="warning">
-            {warning}
-          </p>
-        )}
-        {sessionEnded && (
-          <div className="warning reconnect">
-            <span role="status">
-              Session ended. Sign in with the same account to resume syncing.
-            </span>
-            {signInAction}
-          </div>
-        )}
-        {scope &&
-          !sessionEnded &&
-          status !== "Saved" &&
-          status !== "Syncing…" &&
-          !collision && (
-            <p className="warning" role="status">
-              {status} <button onClick={retry}>Retry sync</button>{" "}
-              <RouteLink href="/account">Open account</RouteLink>
-            </p>
-          )}
-        {collision && (
-          <section className="panel plan" aria-label="Sync conflict">
-            <h2>Choose which progress to keep</h2>
-            <p>
-              Both copies changed. Export a backup in Settings before replacing
-              either copy. The exam in progress stays on this device.
-            </p>
-            <div className="actions">
-              <button
-                onClick={() =>
-                  ask(
-                    "Replace account progress with this device?",
-                    "Replace account",
-                    () => resolve(true),
-                  )
-                }
-              >
-                Keep this device
-              </button>
-              <button
-                onClick={() =>
-                  ask(
-                    "Replace device progress with the account copy?",
-                    "Replace device",
-                    () => resolve(false),
-                  )
-                }
-              >
-                Keep account copy
-              </button>
-            </div>
-          </section>
-        )}
-        {s.draft && s.page !== "Exam" && (
-          <RouteLink className="warning" href="/exam">
-            {timedOut ? (
-              "View expired exam"
-            ) : (
-              <>
-                Resume exam ·{" "}
-                {s.draft.end ? (
-                  <>
-                    <Countdown draft={s.draft} /> left
-                  </>
-                ) : (
-                  "untimed"
-                )}
-              </>
-            )}
-          </RouteLink>
-        )}
-        {(!!s.archivedExams?.length || !!s.archivedSessions?.length) && (
-          <details className="panel plan">
-            <summary>Archived sessions · saved ungraded</summary>
-            <p>
-              A question was withdrawn or this draft was graded elsewhere. Start
-              a new set or exam. Your previous answers and completed scores are
-              preserved in backups.
-            </p>
-            {s.archivedExams?.map((d, i) => (
-              <p key={i}>
-                Exam · {new Date(d.start).toLocaleString()} ·{" "}
-                {Object.keys(d.answers).length} answered ·{" "}
-                {d.ids
-                  .map((id) => id + " " + (d.answers[id] ?? "—"))
-                  .join(", ")}
-              </p>
-            ))}
-            {s.archivedSessions?.map((d, i) => (
-              <p key={i}>
-                {d.mode} · item {d.pos + 1} of {d.ids.length} · {d.right}{" "}
-                correct · {d.ids.join(", ")}
-              </p>
-            ))}
-          </details>
-        )}
-        {autoGraded && s.page === "Results" && (
-          <p role="status">
-            Timed exam closed automatically. Only exam answers recorded before
-            the deadline count.
-          </p>
-        )}
-        <StationContext.Provider value={a}>{children}</StationContext.Provider>
-        <dialog
-          className="confirm"
-          ref={modal}
-          aria-labelledby="decision"
-          onClose={() => prompt(null)}
-        >
-          <h2 id="decision">{pending?.title}</h2>
-          {warning && <p role="alert">{warning}</p>}
-          <div className="actions">
-            <button onClick={() => modal.current?.close()}>Cancel</button>
             <button
-              className="danger"
-              onClick={() => {
-                modal.current?.close();
-                pending?.run();
-              }}
+              className="menu"
+              aria-expanded={menu}
+              onClick={() => show(!menu)}
             >
-              {pending?.action}
+              {menu ? <X /> : <Menu />} Menu
             </button>
-          </div>
-        </dialog>
-      </main>
-      <footer>
-        <div className="actions">
-          {["Privacy", "Terms", "Contact", "Deletion"].map((t) => (
-            <RouteLink key={t} href={"/" + t.toLowerCase()} className="link">
-              {t}
-            </RouteLink>
-          ))}
-        </div>
-        <External items={links.slice(0, 1)} />
-        {support && (
-          <section className="support" aria-labelledby="support-title">
+          </header>
+          <nav
+            onKeyDown={(e) => {
+              if (e.key === "Escape") {
+                show(false);
+                document.querySelector<HTMLButtonElement>(".menu")?.focus();
+              }
+            }}
+            className={menu ? "open" : ""}
+            aria-label="Main navigation"
+          >
+            {navigation.map(([label, Icon], i) => (
+              <div key={label}>
+                {(i === 0 || i === 4) && (
+                  <small>{i ? "TOOLKIT" : "STUDY"}</small>
+                )}
+                <RouteLink
+                  aria-current={
+                    section === label && (label !== "Dashboard" || path === "/")
+                      ? "page"
+                      : undefined
+                  }
+                  href={paths[label]}
+                  onNavigate={() => show(false)}
+                >
+                  <Icon />
+                  {label === "Practice" ? (
+                    <span>
+                      Practice <small className="cardsLabel">Flashcards</small>
+                    </span>
+                  ) : (
+                    label
+                  )}
+                  {label === "Exam" && s.draft && (
+                    <>
+                      <span className="dot" aria-hidden="true" />
+                      <span className="sr-only">
+                        {timedOut ? " (expired)" : " (in progress)"}
+                      </span>
+                    </>
+                  )}
+                </RouteLink>
+              </div>
+            ))}
             <div>
-              <h2 id="support-title">Optional support</h2>
-              <p>
-                All lessons, labs and exams are free. Tips help cover hosting.
-              </p>
+              <RouteLink
+                href="/account"
+                onNavigate={() => show(false)}
+                aria-current={path === "/account" ? "page" : undefined}
+              >
+                <UserRound />
+                Account
+              </RouteLink>
             </div>
-            <External items={links.slice(1)} />
-          </section>
-        )}
-        <small>
-          Free independent study guide · Guest progress stays in this browser ·
-          External links open in new tabs
-        </small>
-      </footer>
-    </div>
+            {sessionEnded ? (
+              <div className="status reconnect">
+                <span>Session ended</span>
+                {signInAction}
+              </div>
+            ) : (
+              <div className="status" role="status">
+                <span className="dot" />
+                {warning ? "Check storage" : scope ? status : "Local autosave"}
+              </div>
+            )}
+          </nav>
+          <main tabIndex={-1} id="main">
+            {(!context.connected ||
+              cold ||
+              local ||
+              (context.info.installed &&
+                context.info.version !== context.info.installed)) && (
+              <div className="feedback" role="status">
+                {!context.connected
+                  ? "Offline"
+                  : cold || local
+                    ? "Study in this tab"
+                    : "Online"}{" "}
+                ·{" "}
+                {cold
+                  ? "Downloaded guest session. Account progress stays separate."
+                  : scope
+                    ? status === "Sync failed · retry"
+                      ? "Account · Sync failed. Keep this tab open for automatic retry."
+                      : "Account · " + status
+                    : context.info.installed
+                      ? "Downloaded course · guest"
+                      : "Guest · download materials in Settings before going offline."}
+                {context.info.installed &&
+                  context.info.version !== context.info.installed &&
+                  " Update available in Settings."}
+                {context.connected && (cold || Page) && (
+                  <button
+                    disabled={!!warning || (!!scope && status !== "Saved")}
+                    onClick={() => location.reload()}
+                  >
+                    Return to online site
+                  </button>
+                )}
+              </div>
+            )}
+            {warning && (
+              <p role="alert" className="warning">
+                {warning}
+              </p>
+            )}
+            {sessionEnded && (
+              <div className="warning reconnect">
+                <span role="status">
+                  Session ended. Sign in with the same account to resume
+                  syncing.
+                </span>
+                {signInAction}
+              </div>
+            )}
+            {scope &&
+              !sessionEnded &&
+              status !== "Saved" &&
+              status !== "Syncing…" &&
+              !collision && (
+                <p className="warning" role="status">
+                  {status} <button onClick={retry}>Retry sync</button>{" "}
+                  <RouteLink href="/account">Open account</RouteLink>
+                </p>
+              )}
+            {collision && (
+              <section className="panel plan" aria-label="Sync conflict">
+                <h2>Choose which progress to keep</h2>
+                <p>
+                  Both copies changed. Export a backup in Settings before
+                  replacing either copy. The exam in progress stays on this
+                  device.
+                </p>
+                <div className="actions">
+                  <button
+                    onClick={() =>
+                      ask(
+                        "Replace account progress with this device?",
+                        "Replace account",
+                        () => resolve(true),
+                      )
+                    }
+                  >
+                    Keep this device
+                  </button>
+                  <button
+                    onClick={() =>
+                      ask(
+                        "Replace device progress with the account copy?",
+                        "Replace device",
+                        () => resolve(false),
+                      )
+                    }
+                  >
+                    Keep account copy
+                  </button>
+                </div>
+              </section>
+            )}
+            {s.draft && s.page !== "Exam" && (
+              <RouteLink className="warning" href="/exam">
+                {timedOut ? (
+                  "View expired exam"
+                ) : (
+                  <>
+                    Resume exam ·{" "}
+                    {s.draft.end ? (
+                      <>
+                        <Countdown draft={s.draft} /> left
+                      </>
+                    ) : (
+                      "untimed"
+                    )}
+                  </>
+                )}
+              </RouteLink>
+            )}
+            {(!!s.archivedExams?.length || !!s.archivedSessions?.length) && (
+              <details className="panel plan">
+                <summary>Archived sessions · saved ungraded</summary>
+                <p>
+                  A question was withdrawn or this draft was graded elsewhere.
+                  Start a new set or exam. Your previous answers and completed
+                  scores are preserved in backups.
+                </p>
+                {s.archivedExams?.map((d, i) => (
+                  <p key={i}>
+                    Exam · {new Date(d.start).toLocaleString()} ·{" "}
+                    {Object.keys(d.answers).length} answered ·{" "}
+                    {d.ids
+                      .map((id) => id + " " + (d.answers[id] ?? "—"))
+                      .join(", ")}
+                  </p>
+                ))}
+                {s.archivedSessions?.map((d, i) => (
+                  <p key={i}>
+                    {d.mode} · item {d.pos + 1} of {d.ids.length} · {d.right}{" "}
+                    correct · {d.ids.join(", ")}
+                  </p>
+                ))}
+              </details>
+            )}
+            {autoGraded && s.page === "Results" && (
+              <p role="status">
+                Timed exam closed automatically. Only exam answers recorded
+                before the deadline count.
+              </p>
+            )}
+            <StationContext.Provider value={a}>
+              {local && !cold && !Page && <h1 tabIndex={-1}>Study session</h1>}
+              {startupFailed && (
+                <section className="panel plan">
+                  <p role="alert">
+                    Study pages couldn’t load. Keep this tab open and retry
+                    after reconnecting. Any exam timer keeps running.
+                  </p>
+                  <button onClick={retryPages}>Retry study pages</button>
+                </section>
+              )}
+              {Page ? (
+                <Page path={path} />
+              ) : local && !cold ? (
+                !startupFailed && <p role="status">Opening study pages…</p>
+              ) : (
+                children
+              )}
+            </StationContext.Provider>
+            <dialog
+              className="confirm"
+              ref={modal}
+              aria-labelledby="decision"
+              onClose={() => prompt(null)}
+            >
+              <h2 id="decision">{pending?.title}</h2>
+              {warning && <p role="alert">{warning}</p>}
+              <div className="actions">
+                <button onClick={() => modal.current?.close()}>Cancel</button>
+                <button
+                  className="danger"
+                  onClick={() => {
+                    modal.current?.close();
+                    pending?.run();
+                  }}
+                >
+                  {pending?.action}
+                </button>
+              </div>
+            </dialog>
+          </main>
+          <footer>
+            <div className="actions">
+              {["Privacy", "Terms", "Contact", "Deletion"].map((t) => (
+                <RouteLink
+                  key={t}
+                  href={"/" + t.toLowerCase()}
+                  className="link"
+                >
+                  {t}
+                </RouteLink>
+              ))}
+            </div>
+            <External items={links.slice(0, 1)} />
+            {support && (
+              <section className="support" aria-labelledby="support-title">
+                <div>
+                  <h2 id="support-title">Optional support</h2>
+                  <p>
+                    All lessons, labs and exams are free. Tips help cover
+                    hosting.
+                  </p>
+                </div>
+                <External items={links.slice(1)} />
+              </section>
+            )}
+            <small>
+              Free independent study guide · Guest progress stays in this
+              browser · External links open in new tabs
+            </small>
+          </footer>
+        </div>
+      </DownloadContext.Provider>
+    </LocalRoute.Provider>
   );
 }

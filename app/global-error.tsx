@@ -9,8 +9,8 @@ export default function GlobalError({ retry }: { retry: () => void }) {
       </head>
       <body
         style={{
-          background: "#101317",
-          color: "#f1f5fb",
+          background: "var(--bg)",
+          color: "var(--fg)",
           fontFamily: "sans-serif",
         }}
       >

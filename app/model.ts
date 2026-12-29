@@ -132,7 +132,8 @@ const currentSchema = z
       z.literal(45),
       z.literal(60),
     ]),
-    lab: index.max(3),
+    // Normalize 4–7 from the local preview before any v1 write or export.
+    lab: index.max(7).transform((lab) => (lab < 4 ? lab : 0)),
     freq: index.min(146400).max(146640).multipleOf(5),
     gate: index.max(100),
     volts: z.int().min(1).max(24),

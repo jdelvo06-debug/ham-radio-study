@@ -24,6 +24,7 @@ export function proxy(request: NextRequest) {
       (dev ? " 'unsafe-eval'" : ""),
     "style-src 'self' 'unsafe-inline'",
     "img-src 'self' data: blob:",
+    "worker-src 'self'",
     "object-src 'none'",
     "base-uri 'none'",
     "frame-ancestors 'none'",
@@ -53,7 +54,16 @@ export function proxy(request: NextRequest) {
     )
   )
     response.headers.set("X-Robots-Tag", "noindex");
-  response.headers.set("Cache-Control", "private, no-store");
+  const asset =
+    /^\/(?:t[123]\.jpg|study-pack\/(?:app\.js|style\.css|icon-(?:192|512)\.png))$/.test(
+      pathname,
+    );
+  if (asset || pathname === "/study-sw.js")
+    response.headers.set("X-Robots-Tag", "noindex");
+  response.headers.set(
+    "Cache-Control",
+    asset ? "public, max-age=0, must-revalidate" : "private, no-store",
+  );
   // Explicit opt-in for a future TLS host. Never infer authorization from a forwarded header.
   if (
     !dev &&

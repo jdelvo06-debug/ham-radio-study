@@ -17,6 +17,10 @@ export const labs = [
   "/labs/ohms-law",
   "/labs/wavelength",
   "/labs/circuit-explorer",
+  "/labs/repeater",
+  "/labs/antenna",
+  "/labs/swr",
+  "/labs/multipath",
 ];
 export const sheets = [
   "/cram",
@@ -31,6 +35,13 @@ export const tabs = [
   "Question index",
 ];
 export const flashcards = "/practice/flashcards";
+export const studyPaths = [
+  ...Object.values(paths).filter((p) => p !== paths.Lesson),
+  ...groups.map((g) => paths.Lesson + g),
+  ...labs,
+  ...sheets,
+  flashcards,
+];
 export function destination(page: State["page"], state: State) {
   if (page === "Lesson") return paths.Lesson + state.lesson;
   if (page === "Radio Lab") return labs[state.lab];
@@ -48,8 +59,10 @@ export function project(s: State, path: string): State {
       lesson,
       offset: s.lesson === lesson ? s.offset : 0,
     };
-  if (labs.includes(path))
-    return { ...s, page: "Radio Lab", lab: labs.indexOf(path) };
+  const lab = labs.indexOf(path);
+  if (lab >= 0)
+    // The URL selects all eight tools. Keep the last v1 selection in saves.
+    return { ...s, page: "Radio Lab", lab: lab < 4 ? lab : s.lab };
   if (sheets.includes(path)) return { ...s, page: "Cram sheet" };
   if (path === flashcards || path === paths.Study)
     return { ...s, page: s.quiz ? "Study" : "Practice" };

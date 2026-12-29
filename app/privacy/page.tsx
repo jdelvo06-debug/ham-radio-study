@@ -41,6 +41,14 @@ export default function Page() {
           future counts here and cannot remove a view from past totals.
         </p>
         <CountChoice />
+        <h2>Offline study and display</h2>
+        <p>
+          This browser remembers the selected theme. If you download the course,
+          public lessons, practice material, labs and artwork are stored
+          separately from progress. Removing the download leaves saves intact.
+          Offline study sends no page counts. Account verification requires a
+          connection.
+        </p>
         <h2>What we store</h2>
         <p>
           Supabase handles email, verification, optional Google identity and

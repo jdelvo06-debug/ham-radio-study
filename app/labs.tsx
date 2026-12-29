@@ -1,4 +1,6 @@
 "use client";
+import { usePathname } from "next/navigation";
+import { FieldLab, Listen } from "./field-lab";
 import { useStation } from "./station";
 import { RouteLink } from "./route-link";
 import { destination, labs } from "./paths";
@@ -461,20 +463,23 @@ export function Labs() {
   const a = useStation();
   const { s, save } = a;
 
+  const lab = labs.indexOf(usePathname());
   const strength = signal(s.freq);
   return (
     <>
       <h1>Radio Lab</h1>
-      <div className="actions">
+      <div className="actions labsMenu">
         {tools.map((t, i) => (
-          <RouteLink key={t} aria-current={s.lab === i} href={labs[i]}>
+          <RouteLink key={t} aria-current={lab === i} href={labs[i]}>
             {t}
           </RouteLink>
         ))}
       </div>
       <section className="panel spacious">
-        <h2>{tools[s.lab]}</h2>
-        {s.lab === 0 ? (
+        <h2>{tools[lab]}</h2>
+        {lab >= 4 ? (
+          <FieldLab key={lab} lab={lab} />
+        ) : lab === 0 ? (
           <div className="split">
             <Receiver {...a} />
             <div>
@@ -499,18 +504,16 @@ export function Labs() {
                     ? "Background noise"
                     : "Channel open"}
               </output>
-              <p>
-                Illustrative signal levels. This simulation has no audio and
-                never transmits.
-              </p>
+              <p>Simulated signal levels. The receiver never transmits.</p>
+              <Listen level={strength} muted={strength < s.gate} />
               <button onClick={() => save({ gate: 28, freq: 146520 })}>
                 <RotateCcw /> Reset receiver
               </button>
             </div>
           </div>
-        ) : s.lab === 1 ? (
+        ) : lab === 1 ? (
           <Electric {...a} />
-        ) : s.lab === 2 ? (
+        ) : lab === 2 ? (
           <Antenna {...a} />
         ) : (
           <div className="split">

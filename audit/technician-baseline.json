@@ -1,0 +1,37 @@
+{
+  "notice": "3899e45a33760d1e0644647b308a07bcaec16c1e19c0530d9bcf2cbf1eae164d",
+  "dates": [
+    "Dec 18 2025",
+    "December 18 2025",
+    "December 18, 2025",
+    "Feb 19 2026",
+    "February 19, 2026"
+  ],
+  "links": [
+    "https://ncvec.org/downloads/2026-2030%20Technician%20Pool%20and%20Syllabus%20Public%20Release%20Feb%2019%202026.docx",
+    "https://ncvec.org/downloads/2026-2030%20Technician%20Pool%20and%20Syllabus%20Public%20Release%20Feb%2019%202026.pdf",
+    "https://ncvec.org/downloads/TECH_2026/2026-2030%20Technician%20Pool%203%20Diagrams.pdf",
+    "https://ncvec.org/downloads/TECH_2026/2026-2030%20Technician%20Pool%20and%20Syllabus%20Public%20Release%20Dec%2018%202025.docx",
+    "https://ncvec.org/downloads/TECH_2026/2026-2030%20Technician%20Pool%20and%20Syllabus%20Public%20Release%20Dec%2018%202025.pdf",
+    "https://ncvec.org/downloads/TECH_2026/Technician%20Diagram%20T1.jpg",
+    "https://ncvec.org/downloads/TECH_2026/Technician%20Diagram%20T2.jpg",
+    "https://ncvec.org/downloads/TECH_2026/Technician%20Diagram%20T3.jpg"
+  ],
+  "corrected": "https://ncvec.org/downloads/2026-2030%20Technician%20Pool%20and%20Syllabus%20Public%20Release%20Feb%2019%202026.docx",
+  "files": {
+    "https://ncvec.org/downloads/2026-2030%20Technician%20Pool%20and%20Syllabus%20Public%20Release%20Feb%2019%202026.docx": "c3bb9ebf46730a9812ae854d12a93f07b7a38f521441e51c451e917ccb9e3a54",
+    "https://ncvec.org/downloads/2026-2030%20Technician%20Pool%20and%20Syllabus%20Public%20Release%20Feb%2019%202026.pdf": "3618649d64df77f2cf217fa79ef82094fe5d2d41b26d20ce08c46ca1c3d5055a",
+    "https://ncvec.org/downloads/TECH_2026/2026-2030%20Technician%20Pool%203%20Diagrams.pdf": "0b2f636a399100ab42a929328e187cef925d6d50666599ad58aff318cd81147c",
+    "https://ncvec.org/downloads/TECH_2026/2026-2030%20Technician%20Pool%20and%20Syllabus%20Public%20Release%20Dec%2018%202025.docx": "4e4e900869e8999cc14d3d5b3a71aca71ab131d4a24304ff821b949b09088148",
+    "https://ncvec.org/downloads/TECH_2026/2026-2030%20Technician%20Pool%20and%20Syllabus%20Public%20Release%20Dec%2018%202025.pdf": "0d357820c3e4653473e617eb33295fea225daeed1fa0e5a2ab511417b8cfd83f",
+    "https://ncvec.org/downloads/TECH_2026/Technician%20Diagram%20T1.jpg": "7e5f000404feeae942c625a773f0a02c3ee3b5bafda2218d6b8b0d3653288462",
+    "https://ncvec.org/downloads/TECH_2026/Technician%20Diagram%20T2.jpg": "36313bc65ea22bd483e9b0ff2cd8e7dbce3784e2b009046879d8e5959cc9ebf7",
+    "https://ncvec.org/downloads/TECH_2026/Technician%20Diagram%20T3.jpg": "6db1d838f067ecd00a1ee8ad1e396c9e4d4415cfbc75764169a7bc868e44dc52"
+  },
+  "mentions": [
+    "T0A10",
+    "T1C01",
+    "T5A05",
+    "T7A09"
+  ]
+}

@@ -1,12 +1,12 @@
 :root {
-  color-scheme: dark;
-  --bg: #101317;
-  --card: #191d23;
-  --line: #303740;
-  --fg: #f1f5fb;
-  --dim: #b0bac8;
-  --cyan: #62e5fb;
-  --amber: #ffc264;
+  color-scheme: light dark;
+  --bg: light-dark(#f1f5f7, #101317);
+  --card: light-dark(#ffffff, #191d23);
+  --line: light-dark(#c6d4dd, #303740);
+  --fg: light-dark(#102535, #f1f5fb);
+  --dim: light-dark(#455b6b, #b0bac8);
+  --cyan: light-dark(#00677b, #62e5fb);
+  --amber: light-dark(#914b00, #ffc264);
   --rail: max(238px, 12rem);
   --mono: "IBM Plex Mono", monospace;
 }
@@ -56,15 +56,15 @@ a {
 }
 :is(button, :where(.route)),
 select {
-  border: 1px solid #424b56;
-  background: #242a32;
+  border: 1px solid light-dark(#728593, #424b56);
+  background: light-dark(#eef4f7, #242a32);
   border-radius: 0.65rem;
   padding: 0.78rem 1.05rem;
   min-height: 44px;
 }
 :is(button, :where(.route)):hover,
 select:hover {
-  background: #303944;
+  background: light-dark(#ddeaf0, #303944);
 }
 button:disabled {
   opacity: 0.58;
@@ -98,18 +98,18 @@ nav a.route:not(.primary),
 }
 :is(button, :where(.route)).primary {
   background: var(--cyan);
-  color: #08252b;
+  color: light-dark(#ffffff, #08252b);
   border-color: transparent;
 }
 :is(button, :where(.route)).primary:hover {
-  background: #a7f5ff;
+  background: light-dark(#005366, #a7f5ff);
 }
 .danger {
-  color: #ffaaa2;
+  color: light-dark(#9f231e, #ffaaa2);
 }
 :is(button, :where(.route))[aria-pressed="true"],
 :is(button, :where(.route))[aria-current="true"] {
-  background: #153841;
+  background: light-dark(#d8f1f6, #153841);
   color: var(--cyan);
   border-color: var(--cyan);
 }
@@ -184,7 +184,7 @@ nav {
   left: 0;
   width: var(--rail);
   z-index: 4;
-  background: #15191e;
+  background: light-dark(#fafcfd, #15191e);
   border-right: 1px solid var(--line);
 }
 header {
@@ -223,12 +223,12 @@ nav a.route:not(.primary) {
   justify-content: start;
   padding: 13px 15px;
   gap: 14px;
-  color: #bec6d1;
+  color: light-dark(#334a5a, #bec6d1);
   font-weight: 650;
   font-size: 0.97rem;
 }
 nav a.route[aria-current="page"] {
-  background: #1d353e;
+  background: light-dark(#daf0f4, #1d353e);
   color: var(--cyan);
   box-shadow: inset 3px 0 var(--cyan);
 }
@@ -250,13 +250,14 @@ nav div:nth-child(5) {
   font-size: 0.73rem;
 }
 .status .dot {
-  color: #6fdeb2;
+  color: light-dark(#006749, #6fdeb2);
 }
 .menu,
 .skip {
   display: none;
 }
 .skip:focus {
+  color: white;
   display: block;
   position: fixed;
   top: 0;
@@ -291,9 +292,17 @@ footer {
   gap: 4%;
   padding: clamp(26px, 3.1vw, 52px);
   background:
-    radial-gradient(ellipse at 83% 20%, #25384288, transparent 59%),
-    linear-gradient(110deg, #1d232a, #191f26);
-  border: 1px solid #36424b;
+    radial-gradient(
+      ellipse at 83% 20%,
+      light-dark(#bde6ef66, #25384288),
+      transparent 59%
+    ),
+    linear-gradient(
+      110deg,
+      light-dark(#ffffff, #1d232a),
+      light-dark(#e5eef3, #191f26)
+    );
+  border: 1px solid light-dark(#beced9, #36424b);
   position: relative;
   border-radius: 22px;
   isolation: isolate;
@@ -306,7 +315,7 @@ footer {
   background: repeating-radial-gradient(
     ellipse 41% 70% at 79% 58%,
     transparent 0 13px,
-    #8cdced19 14px,
+    light-dark(#26738912, #8cdced19) 14px,
     transparent 15px
   );
   mask-image: linear-gradient(100deg, transparent 25%, black);
@@ -367,6 +376,8 @@ footer {
   width: 16px;
 }
 .rig {
+  color: #f1f5fb;
+  color-scheme: dark;
   container-type: inline-size;
   background: linear-gradient(162deg, #414952 0, #2a3037 28%, #1b2027 88%);
   border-radius: 4cqw;
@@ -637,7 +648,7 @@ footer {
 }
 .mod:hover,
 .rows > :is(button, :where(.route)):hover {
-  background: #212831;
+  background: light-dark(#f1f7f9, #212831);
   border-radius: 12px;
 }
 .mod + .mod,
@@ -647,7 +658,7 @@ footer {
 .mod code {
   padding: 7px 9px;
   border-radius: 8px;
-  background: #21343e;
+  background: light-dark(#ddf1f6, #21343e);
 }
 .mod span {
   flex: 1;
@@ -664,7 +675,7 @@ progress {
   accent-color: var(--cyan);
 }
 progress::-webkit-progress-bar {
-  background: #393f47;
+  background: light-dark(#c4d3da, #393f47);
 }
 progress::-webkit-progress-value {
   background: var(--cyan);
@@ -705,7 +716,7 @@ article {
   line-height: 1.85;
 }
 article p {
-  color: #d1d9e2;
+  color: light-dark(#293f50, #d1d9e2);
 }
 .flow,
 .arms {
@@ -717,7 +728,7 @@ article p {
   margin: 24px 0;
   padding: 25px 12px;
   font: 500 0.95rem/1.5 var(--mono);
-  background: #10262e;
+  background: light-dark(#e2f2f6, #10262e);
   color: var(--cyan);
   border-radius: 12px;
 }
@@ -746,7 +757,7 @@ article > h2 {
   gap: 14px;
   padding: 15px;
   margin: 10px 0;
-  border: 1px solid #47505a;
+  border: 1px solid light-dark(#7b8c96, #47505a);
   border-radius: 10px;
 }
 .option b {
@@ -756,13 +767,13 @@ article > h2 {
   margin-left: auto;
 }
 .right {
-  color: #85efc1;
-  border-color: #6bd9af;
-  background: #12332b;
+  color: light-dark(#075c3f, #85efc1);
+  border-color: light-dark(#187d55, #6bd9af);
+  background: light-dark(#d9f5e8, #12332b);
 }
 .wrong {
-  color: #ffb5b0;
-  border-color: #ffaca2;
+  color: light-dark(#a4251a, #ffb5b0);
+  border-color: light-dark(#ad3529, #ffaca2);
 }
 .feedback,
 output,
@@ -770,7 +781,7 @@ output,
   display: block;
   color: var(--cyan);
   padding: 18px;
-  background: #102932;
+  background: light-dark(#def1f5, #102932);
   border-radius: 10px;
   margin: 1rem 0;
 }
@@ -778,7 +789,7 @@ output {
   font-size: 0.98rem;
 }
 .warning {
-  background: #392c1a;
+  background: light-dark(#fff1d6, #392c1a);
   color: var(--amber);
 }
 .review {
@@ -808,6 +819,7 @@ figure {
   margin-top: 10px;
 }
 dialog {
+  color: var(--fg);
   width: 96vw;
   background: var(--card);
   border: 1px solid var(--line);
@@ -1141,12 +1153,6 @@ footer .actions {
     bottom: -19px;
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  * {
-    transition: none !important;
-    animation: none !important;
-  }
-}
 @media (max-width: 1050px) {
   nav.open {
     position: relative;
@@ -1156,9 +1162,9 @@ footer .actions {
   }
 }
 .chart {
-  background: #101c23;
+  background: light-dark(#f7fcfd, #101c23);
   padding: 1rem;
-  border: 1px solid #304550;
+  border: 1px solid light-dark(#aecbd4, #304550);
   border-radius: 14px;
 }
 .chart svg {
@@ -1175,7 +1181,7 @@ footer .actions {
   font-size: 0.92rem;
   line-height: 1.6;
   color: var(--dim);
-  border-top: 1px solid #304550;
+  border-top: 1px solid light-dark(#aecbd4, #304550);
   padding-top: 12px;
 }
 nav small.cardsLabel {
@@ -1214,7 +1220,7 @@ dialog.confirm {
   display: block;
 }
 .chart dialog {
-  background: #101c23;
+  background: light-dark(#f7fcfd, #101c23);
 }
 .bands > div {
   display: grid;
@@ -1279,10 +1285,10 @@ details summary {
   margin-left: 0.5rem;
 }
 .positive {
-  color: #85efc1;
+  color: light-dark(#075c3f, #85efc1);
 }
 .negative {
-  color: #ffadae;
+  color: light-dark(#a02e21, #ffadae);
 }
 .blank {
   color: var(--amber);
@@ -1303,15 +1309,15 @@ input[type="text"] {
   display: block;
   width: 100%;
   min-height: 44px;
-  background: #10151a;
+  background: var(--bg);
   padding: 0.6rem;
-  border: 1px solid #576370;
+  border: 1px solid light-dark(#6c8290, #576370);
   border-radius: 0.6rem;
   margin-top: 0.5rem;
   cursor: text;
 }
 input[aria-invalid="true"] {
-  border-color: #ffadae;
+  border-color: light-dark(#a02e21, #ffadae);
 }
 :is(button, :where(.route)),
 main,
@@ -1380,4 +1386,133 @@ nav {
   justify-content: center;
   min-height: 44px;
   font-family: "Manrope Variable", sans-serif;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+.mission {
+  padding: 1rem 1.3rem;
+  border-left: 4px solid var(--amber);
+  background: var(--bg);
+  margin-block: 1rem;
+}
+.mission h3 {
+  margin: 0.5rem 0;
+}
+.mission button {
+  margin-top: 0.75rem;
+}
+.instrument {
+  padding: 1rem;
+  border-radius: 1rem;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  text-align: center;
+}
+.instrument svg {
+  width: 100%;
+  height: auto;
+  max-width: 420px;
+  stroke: var(--cyan);
+  fill: none;
+}
+.instrument text {
+  stroke: none;
+  fill: var(--fg);
+  font: 500 15px var(--mono);
+  text-anchor: middle;
+}
+.radioRead {
+  font: 500 clamp(1.2rem, 3vw, 2rem)/1.6 var(--mono);
+  background: #071e25;
+  color: #88eafa;
+  border-radius: 0.5rem;
+  padding: 0.5rem;
+}
+.power {
+  font: 500 0.9rem var(--mono);
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+.power progress {
+  flex: 1;
+  height: 0.8rem;
+}
+.bench {
+  margin-block: 1rem;
+}
+.bench b {
+  color: var(--cyan);
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::after,
+  *::before {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.equipment text {
+  text-anchor: middle;
+  font-family: "Manrope Variable", sans-serif;
+  font-weight: 800;
+}
+.plate {
+  background-image: radial-gradient(
+    circle at center,
+    color-mix(in srgb, var(--dim) 16%, transparent) 1px,
+    transparent 1px
+  );
+  background-size: 16px 16px;
+}
+.plate svg {
+  display: block;
+}
+.plate .equipment {
+  border-bottom: 1px dashed var(--line);
+  margin-block: 0.6rem;
+}
+.chart figcaption strong {
+  color: var(--fg);
+}
+.chart .zoom .plate {
+  min-width: 870px;
+}
+@media (max-width: 540px) {
+  .chart {
+    padding: 0.5rem;
+  }
+  .chart figcaption {
+    font-size: 0.95rem;
+  }
+}
+
+@media (max-width: 620px) {
+  .labsMenu {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .labsMenu .route {
+    padding: 0.46rem 1rem;
+  }
+  .bench {
+    gap: 0.3rem;
+  }
+  .bench label {
+    margin: 0.75rem 0;
+  }
+  .mission {
+    padding: 0.85rem;
+  }
+  .instrument {
+    padding: 0.7rem;
+  }
 }
